@@ -15,7 +15,7 @@ WORKDIR /app/services/api
 ENV WEB_DIR=/app/apps/web HOST=0.0.0.0 ALLOW_PUBLIC_API_BIND=1 PORT=8001 PYTHONUNBUFFERED=1
 CMD ["python", "-m", "app"]
 
-FROM node:22-alpine AS gateway
+FROM node:26-alpine AS gateway
 WORKDIR /app
 COPY services/gateway/package.json services/gateway/server.js services/gateway/policy.json ./
 COPY apps/web /web
