@@ -1,0 +1,10 @@
+{
+  "name": "knaris-gateway",
+  "version": "1.0.0",
+  "description": "KNARIS enforcement gateway (Node.js, zero dependencies): JWT verification, role/MFA policy, rate limiting, security headers, request limits",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node --test" },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED",
+  "private": true
+}

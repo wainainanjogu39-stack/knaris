@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS imagery_scenes (id TEXT PRIMARY KEY, scene_id TEXT NOT NULL, collection TEXT, provider TEXT, licence_id TEXT, datetime TEXT, cloud_cover DOUBLE PRECISION, mgrs TEXT, bbox TEXT, footprint TEXT, thumbnail TEXT, assets TEXT, fetched_at TEXT, reviewed_by TEXT, reviewed_at TEXT, review_result TEXT, UNIQUE (scene_id, licence_id));
+CREATE TABLE IF NOT EXISTS imagery_checks (licence_id TEXT PRIMARY KEY, last_check TEXT, last_scene_datetime TEXT, last_status TEXT, last_error TEXT, new_scenes INTEGER);
+CREATE TABLE IF NOT EXISTS imagery_meta (k TEXT PRIMARY KEY, v TEXT);
+CREATE TABLE IF NOT EXISTS imagery_detections (id TEXT PRIMARY KEY, ref TEXT UNIQUE, scene_id TEXT, licence_id TEXT, kind TEXT, confidence DOUBLE PRECISION, geojson TEXT, lat DOUBLE PRECISION, lon DOUBLE PRECISION, method TEXT, provider TEXT, analyst TEXT, note TEXT, obs_ref TEXT, inside_licence INTEGER, created_at TEXT)

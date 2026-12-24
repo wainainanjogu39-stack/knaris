@@ -1,0 +1,82 @@
+name: CI
+on: [push, pull_request]
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Python API tests
+        working-directory: services/api
+        run: python -m unittest discover -s tests -v
+      - name: Policy file is in sync (Python -> Node gateway)
+        working-directory: services/api
+        run: python -m app.policy && git diff --exit-code ../gateway/policy.json
+      - name: Node gateway tests
+        working-directory: services/gateway
+        run: node --test
+      - name: End-to-end (Python API + Node gateway together)
+        run: python tests/e2e_gateway.py
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Secret scan
+        run: python tools/secret_scan.py
+      - name: SAST (bandit)
+        run: pip install bandit && bandit -r services/api/app -ll -q -s B608,B310,B104  # B608: SQL identifiers come only from the code catalogue and values are always bound; B310: URLs are operator-configured; B104: binds all interfaces behind the platform proxy
+      - name: Dependency audit
+        run: pip install pip-audit && pip-audit -r services/api/requirements.txt
+      - name: Software bill of materials
+        run: python tools/sbom.py sbom.json
+      - uses: actions/upload-artifact@v4
+        with: { name: sbom, path: sbom.json }
+  assurance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Start a throwaway stack (synthetic data)
+        run: LOGIN_RATE=1000 tools/devstack.sh start
+      - name: Security self-test (anonymous sweep, role matrix, tampering, injection, headers)
+        run: python tools/security_selftest.py --url http://127.0.0.1:18080 --users officer:knaris-test-pass,revenue:knaris-test-pass,inspector:knaris-test-pass,company:knaris-test-pass,geologist:knaris-test-pass,executive:knaris-test-pass,legal:knaris-test-pass,transport:knaris-test-pass --skip-throttle --report selftest.json
+      - name: Load test smoke (SLO gate)
+        run: python tools/loadtest.py --url http://127.0.0.1:18080 --users officer:knaris-test-pass,executive:knaris-test-pass --vus 20 --duration 15 --ramp 3 --slo-p95-ms 1500 --report loadtest.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: assurance-reports, path: "selftest.json\nloadtest.json" }
+  government-profile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Shell scripts are valid
+        run: for f in deploy/*.sh deploy/docker/*.sh; do bash -n "$f"; done && shellcheck -S error deploy/*.sh deploy/docker/*.sh
+      - name: Government profile end-to-end (refuses unsafe config, admin-only, backup, verify)
+        run: python tests/gov_profile_e2e.py
+      - name: Real install with the automatic installer (systemd)
+        run: |
+          sudo -E env "PATH=$PATH" PORT=8080 BEHIND_TLS_PROXY=1 bash deploy/install-government.sh
+          systemctl is-active knaris-api knaris-gateway
+          systemctl is-enabled knaris-backup.timer
+          curl -fsS http://127.0.0.1:8080/api/v1/health
+          curl -fsS http://127.0.0.1:8080/ | grep -qi "<html"
+          sudo ls /var/backups/knaris | grep -q 'knaris-.*\.enc'
+      - name: Real install with Docker Compose
+        run: |
+          bash deploy/install-government-docker.sh
+          docker compose -f deploy/docker/docker-compose.government.yml ps
+          curl -fsS http://127.0.0.1:8080/api/v1/health
+          docker compose -f deploy/docker/docker-compose.government.yml down -v

@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS validation_datasets (id TEXT PRIMARY KEY, ref TEXT UNIQUE, name TEXT NOT NULL, mineral TEXT, source TEXT, description TEXT, synthetic INTEGER DEFAULT 0, content_sha256 TEXT, n_pos INTEGER DEFAULT 0, n_neg INTEGER DEFAULT 0, created_by TEXT, created_at TEXT);
+CREATE TABLE IF NOT EXISTS validation_points (id TEXT PRIMARY KEY, dataset_id TEXT NOT NULL, lon REAL NOT NULL, lat REAL NOT NULL, label INTEGER NOT NULL, weight REAL DEFAULT 1, source_ref TEXT, date_known TEXT);
+CREATE INDEX IF NOT EXISTS idx_validation_points_ds ON validation_points (dataset_id);
+CREATE TABLE IF NOT EXISTS validation_runs (id TEXT PRIMARY KEY, ref TEXT UNIQUE, dataset_id TEXT NOT NULL, dataset_ref TEXT, dataset_sha256 TEXT, synthetic INTEGER DEFAULT 0, model TEXT, model_version TEXT, model_ref TEXT, params TEXT, metrics TEXT, thresholds TEXT, checks TEXT, suggested_status TEXT, created_by TEXT, created_at TEXT);
+CREATE TABLE IF NOT EXISTS model_validation (model_ref TEXT PRIMARY KEY, run_ref TEXT, validation_status TEXT NOT NULL, detail TEXT, updated_by TEXT, updated_at TEXT)

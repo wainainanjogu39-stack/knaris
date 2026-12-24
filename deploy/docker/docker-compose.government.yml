@@ -1,0 +1,46 @@
+# KNARIS government profile on Docker. Use deploy/install-government-docker.sh (it creates .env with generated secrets, starts everything and runs the safety checks).
+# Only the gateway is published. The API and the database live on a private network.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: always
+    environment: { POSTGRES_USER: knaris, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}", POSTGRES_DB: knaris }
+    volumes: [ "pgdata:/var/lib/postgresql/data" ]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U knaris"], interval: 5s, timeout: 3s, retries: 20 }
+    networks: [ internal ]
+  api:
+    build: { context: ../.., dockerfile: deploy/docker/Dockerfile, target: api }
+    restart: always
+    env_file: .env
+    environment:
+      DEPLOYMENT_PROFILE: government
+      DATABASE_URL: "${DATABASE_URL}"
+      SEED_DEMO: "0"
+      REQUIRE_MFA: "1"
+    depends_on: { db: { condition: service_healthy } }
+    healthcheck: { test: ["CMD", "python", "-c", "import urllib.request as u;u.urlopen('http://127.0.0.1:8001/api/v1/health',timeout=3)"], interval: 10s, timeout: 5s, retries: 12 }
+    networks: [ internal ]
+  gateway:
+    build: { context: ../.., dockerfile: deploy/docker/Dockerfile, target: gateway }
+    restart: always
+    environment: { UPSTREAM_URL: "http://api:8001", GATEWAY_KEY: "${GATEWAY_KEY}", SECRET_KEY: "${SECRET_KEY}", REQUIRE_MFA: "1", CORS_ORIGINS: "${PUBLIC_URL:-}" }
+    ports: [ "${GATEWAY_BIND:-0.0.0.0}:${PUBLIC_PORT:-8080}:8080" ]
+    depends_on: { api: { condition: service_healthy } }
+    healthcheck: { test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/health"], interval: 10s, timeout: 5s, retries: 6 }
+    networks: [ internal, edge ]
+  backup:
+    build: { context: ../.., dockerfile: deploy/docker/Dockerfile, target: api }
+    restart: always
+    env_file: .env
+    environment:
+      DATABASE_URL: "${DATABASE_URL}"
+      BACKUP_DIR: /backups
+      BACKUP_COPY_DIR: /dr
+    command: ["sh", "-c", "while true; do python3 /app/tools/gov_ops.py backup /backups || echo 'BACKUP FAILED'; sleep 86400; done"]
+    volumes: [ "backups:/backups", "${BACKUP_COPY_HOST_DIR:-./dr-copy}:/dr" ]
+    depends_on: { api: { condition: service_healthy } }
+    networks: [ internal ]
+networks:
+  internal: { internal: true }
+  edge: {}
+volumes: { pgdata: {}, backups: {} }

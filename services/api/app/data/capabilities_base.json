@@ -1,0 +1,1622 @@
+[
+{
+"id": 1,
+"section": "National Mineral Registry",
+"title": "National mineral deposits database"
+},
+{
+"id": 2,
+"section": "National Mineral Registry",
+"title": "Mineral reserve estimation module"
+},
+{
+"id": 3,
+"section": "National Mineral Registry",
+"title": "Mineral resource classification (measured, indicated and inferred)"
+},
+{
+"id": 4,
+"section": "National Mineral Registry",
+"title": "Geological survey database"
+},
+{
+"id": 5,
+"section": "National Mineral Registry",
+"title": "Mineral exploration history"
+},
+{
+"id": 6,
+"section": "National Mineral Registry",
+"title": "Mining licence registration"
+},
+{
+"id": 7,
+"section": "National Mineral Registry",
+"title": "Prospecting licence management"
+},
+{
+"id": 8,
+"section": "National Mineral Registry",
+"title": "Artisanal and small-scale mining registry"
+},
+{
+"id": 9,
+"section": "National Mineral Registry",
+"title": "Large-scale mining company registry"
+},
+{
+"id": 10,
+"section": "National Mineral Registry",
+"title": "Mining ownership and beneficial ownership registry"
+},
+{
+"id": 11,
+"section": "National Mineral Registry",
+"title": "Licence expiry and renewal monitoring"
+},
+{
+"id": 12,
+"section": "National Mineral Registry",
+"title": "Licence boundary verification"
+},
+{
+"id": 13,
+"section": "National Mineral Registry",
+"title": "Mining concession ownership history"
+},
+{
+"id": 14,
+"section": "National Mineral Registry",
+"title": "Illegal mining location registry"
+},
+{
+"id": 15,
+"section": "National Mineral Registry",
+"title": "National mineral occurrence mapping"
+},
+{
+"id": 16,
+"section": "National Mineral Registry",
+"title": "Historical mining production database"
+},
+{
+"id": 17,
+"section": "National Mineral Registry",
+"title": "Mineral valuation database"
+},
+{
+"id": 18,
+"section": "National Mineral Registry",
+"title": "Mining environmental compliance registry"
+},
+{
+"id": 19,
+"section": "Exploration and Geological Intelligence",
+"title": "AI-assisted mineral prospectivity mapping"
+},
+{
+"id": 20,
+"section": "Exploration and Geological Intelligence",
+"title": "Geological anomaly detection"
+},
+{
+"id": 21,
+"section": "Exploration and Geological Intelligence",
+"title": "Geological survey data ingestion"
+},
+{
+"id": 22,
+"section": "Exploration and Geological Intelligence",
+"title": "Drill-hole data management"
+},
+{
+"id": 23,
+"section": "Exploration and Geological Intelligence",
+"title": "Core sample tracking"
+},
+{
+"id": 24,
+"section": "Exploration and Geological Intelligence",
+"title": "Geochemical analysis integration"
+},
+{
+"id": 25,
+"section": "Exploration and Geological Intelligence",
+"title": "Geophysical survey integration"
+},
+{
+"id": 26,
+"section": "Exploration and Geological Intelligence",
+"title": "Mineral deposit probability modelling"
+},
+{
+"id": 27,
+"section": "Exploration and Geological Intelligence",
+"title": "Three-dimensional underground geological modelling"
+},
+{
+"id": 28,
+"section": "Exploration and Geological Intelligence",
+"title": "Mineral reserve depletion forecasting"
+},
+{
+"id": 29,
+"section": "Exploration and Geological Intelligence",
+"title": "Exploration investment intelligence"
+},
+{
+"id": 30,
+"section": "Exploration and Geological Intelligence",
+"title": "Mineral discovery reporting"
+},
+{
+"id": 31,
+"section": "Mining Operations Monitoring",
+"title": "Real-time mining production reporting"
+},
+{
+"id": 32,
+"section": "Mining Operations Monitoring",
+"title": "Digital mining site inspection"
+},
+{
+"id": 33,
+"section": "Mining Operations Monitoring",
+"title": "Mining equipment registration"
+},
+{
+"id": 34,
+"section": "Mining Operations Monitoring",
+"title": "Mining equipment operating-hour monitoring"
+},
+{
+"id": 35,
+"section": "Mining Operations Monitoring",
+"title": "GPS-enabled mining equipment tracking"
+},
+{
+"id": 36,
+"section": "Mining Operations Monitoring",
+"title": "Production volume verification"
+},
+{
+"id": 37,
+"section": "Mining Operations Monitoring",
+"title": "Extraction batch identification"
+},
+{
+"id": 38,
+"section": "Mining Operations Monitoring",
+"title": "Weighbridge integration"
+},
+{
+"id": 39,
+"section": "Mining Operations Monitoring",
+"title": "Digital weighing tickets"
+},
+{
+"id": 40,
+"section": "Mining Operations Monitoring",
+"title": "Mine-to-processing plant material tracking"
+},
+{
+"id": 41,
+"section": "Mining Operations Monitoring",
+"title": "Production discrepancy detection"
+},
+{
+"id": 42,
+"section": "Mining Operations Monitoring",
+"title": "Mining operation safety reporting"
+},
+{
+"id": 43,
+"section": "Mining Operations Monitoring",
+"title": "Worker and contractor compliance records"
+},
+{
+"id": 44,
+"section": "Mining Operations Monitoring",
+"title": "Mining accident reporting"
+},
+{
+"id": 45,
+"section": "Mining Operations Monitoring",
+"title": "Illegal extraction detection"
+},
+{
+"id": 46,
+"section": "Mining Operations Monitoring",
+"title": "Mining operational performance analytics"
+},
+{
+"id": 47,
+"section": "Satellite and Geospatial Intelligence",
+"title": "Live GIS national mining map"
+},
+{
+"id": 48,
+"section": "Satellite and Geospatial Intelligence",
+"title": "Satellite imagery integration"
+},
+{
+"id": 49,
+"section": "Satellite and Geospatial Intelligence",
+"title": "Historical satellite imagery comparison"
+},
+{
+"id": 50,
+"section": "Satellite and Geospatial Intelligence",
+"title": "Mining land-use change detection"
+},
+{
+"id": 51,
+"section": "Satellite and Geospatial Intelligence",
+"title": "AI-assisted illegal excavation detection"
+},
+{
+"id": 52,
+"section": "Satellite and Geospatial Intelligence",
+"title": "Mine expansion monitoring"
+},
+{
+"id": 53,
+"section": "Satellite and Geospatial Intelligence",
+"title": "Licence boundary encroachment detection"
+},
+{
+"id": 54,
+"section": "Satellite and Geospatial Intelligence",
+"title": "Environmental degradation monitoring"
+},
+{
+"id": 55,
+"section": "Satellite and Geospatial Intelligence",
+"title": "Vegetation loss monitoring"
+},
+{
+"id": 56,
+"section": "Satellite and Geospatial Intelligence",
+"title": "Water body contamination indicators"
+},
+{
+"id": 57,
+"section": "Satellite and Geospatial Intelligence",
+"title": "Mine rehabilitation monitoring"
+},
+{
+"id": 58,
+"section": "Satellite and Geospatial Intelligence",
+"title": "Drone imagery integration"
+},
+{
+"id": 59,
+"section": "Satellite and Geospatial Intelligence",
+"title": "GPS field inspection integration"
+},
+{
+"id": 60,
+"section": "Satellite and Geospatial Intelligence",
+"title": "Geospatial risk heatmaps"
+},
+{
+"id": 61,
+"section": "Mineral Processing and Manufacturing",
+"title": "Mineral processing plant registry"
+},
+{
+"id": 62,
+"section": "Mineral Processing and Manufacturing",
+"title": "Processing licence verification"
+},
+{
+"id": 63,
+"section": "Mineral Processing and Manufacturing",
+"title": "Raw ore intake monitoring"
+},
+{
+"id": 64,
+"section": "Mineral Processing and Manufacturing",
+"title": "Processing volume monitoring"
+},
+{
+"id": 65,
+"section": "Mineral Processing and Manufacturing",
+"title": "Mineral recovery rate calculations"
+},
+{
+"id": 66,
+"section": "Mineral Processing and Manufacturing",
+"title": "Processing loss calculations"
+},
+{
+"id": 67,
+"section": "Mineral Processing and Manufacturing",
+"title": "Mineral purity verification"
+},
+{
+"id": 68,
+"section": "Mineral Processing and Manufacturing",
+"title": "Concentrate production monitoring"
+},
+{
+"id": 69,
+"section": "Mineral Processing and Manufacturing",
+"title": "Refinery management"
+},
+{
+"id": 70,
+"section": "Mineral Processing and Manufacturing",
+"title": "Smelting operations monitoring"
+},
+{
+"id": 71,
+"section": "Mineral Processing and Manufacturing",
+"title": "Mineral stockpile management"
+},
+{
+"id": 72,
+"section": "Mineral Processing and Manufacturing",
+"title": "Finished mineral product registration"
+},
+{
+"id": 73,
+"section": "Mineral Processing and Manufacturing",
+"title": "Processing plant capacity monitoring"
+},
+{
+"id": 74,
+"section": "Mineral Processing and Manufacturing",
+"title": "Mineral transformation tracking"
+},
+{
+"id": 75,
+"section": "Mineral Processing and Manufacturing",
+"title": "Industrial mineral consumption reporting"
+},
+{
+"id": 76,
+"section": "National Mineral Traceability System",
+"title": "Unique digital identification for every mineral batch"
+},
+{
+"id": 77,
+"section": "National Mineral Traceability System",
+"title": "QR-code mineral identification"
+},
+{
+"id": 78,
+"section": "National Mineral Traceability System",
+"title": "Digital chain-of-custody records"
+},
+{
+"id": 79,
+"section": "National Mineral Traceability System",
+"title": "Mine-to-warehouse tracking"
+},
+{
+"id": 80,
+"section": "National Mineral Traceability System",
+"title": "Warehouse-to-processing tracking"
+},
+{
+"id": 81,
+"section": "National Mineral Traceability System",
+"title": "Processing-to-export tracking"
+},
+{
+"id": 82,
+"section": "National Mineral Traceability System",
+"title": "Mineral ownership transfer records"
+},
+{
+"id": 83,
+"section": "National Mineral Traceability System",
+"title": "Mineral shipment tracking"
+},
+{
+"id": 84,
+"section": "National Mineral Traceability System",
+"title": "Digital mineral certificates of origin"
+},
+{
+"id": 85,
+"section": "National Mineral Traceability System",
+"title": "Export verification"
+},
+{
+"id": 86,
+"section": "National Mineral Traceability System",
+"title": "Cross-border mineral movement monitoring"
+},
+{
+"id": 87,
+"section": "National Mineral Traceability System",
+"title": "Duplicate shipment detection"
+},
+{
+"id": 88,
+"section": "National Mineral Traceability System",
+"title": "Unregistered mineral detection"
+},
+{
+"id": 89,
+"section": "National Mineral Traceability System",
+"title": "Mineral stock reconciliation"
+},
+{
+"id": 90,
+"section": "National Mineral Traceability System",
+"title": "Full mineral lifecycle history"
+},
+{
+"id": 91,
+"section": "National Revenue Protection and Taxation",
+"title": "Automated royalty calculations"
+},
+{
+"id": 92,
+"section": "National Revenue Protection and Taxation",
+"title": "Mineral-specific royalty rate management"
+},
+{
+"id": 93,
+"section": "National Revenue Protection and Taxation",
+"title": "Mining licence fee management"
+},
+{
+"id": 94,
+"section": "National Revenue Protection and Taxation",
+"title": "Annual mineral production taxation reports"
+},
+{
+"id": 95,
+"section": "National Revenue Protection and Taxation",
+"title": "Export valuation verification"
+},
+{
+"id": 96,
+"section": "National Revenue Protection and Taxation",
+"title": "Mineral market price integration"
+},
+{
+"id": 97,
+"section": "National Revenue Protection and Taxation",
+"title": "Royalty payment tracking"
+},
+{
+"id": 98,
+"section": "National Revenue Protection and Taxation",
+"title": "KRA integration"
+},
+{
+"id": 99,
+"section": "National Revenue Protection and Taxation",
+"title": "Treasury revenue reporting"
+},
+{
+"id": 100,
+"section": "National Revenue Protection and Taxation",
+"title": "Mining tax compliance monitoring"
+},
+{
+"id": 101,
+"section": "National Revenue Protection and Taxation",
+"title": "Under-declaration detection"
+},
+{
+"id": 102,
+"section": "National Revenue Protection and Taxation",
+"title": "Export under-invoicing detection"
+},
+{
+"id": 103,
+"section": "National Revenue Protection and Taxation",
+"title": "Production-versus-revenue discrepancy analysis"
+},
+{
+"id": 104,
+"section": "National Revenue Protection and Taxation",
+"title": "Unpaid royalty alerts"
+},
+{
+"id": 105,
+"section": "National Revenue Protection and Taxation",
+"title": "Revenue leakage detection"
+},
+{
+"id": 106,
+"section": "National Revenue Protection and Taxation",
+"title": "Mineral revenue forecasting"
+},
+{
+"id": 107,
+"section": "National Revenue Protection and Taxation",
+"title": "County-level mineral revenue reporting"
+},
+{
+"id": 108,
+"section": "National Revenue Protection and Taxation",
+"title": "National mineral revenue dashboards"
+},
+{
+"id": 109,
+"section": "Artificial Intelligence and Intelligence Analytics",
+"title": "National mineral intelligence AI"
+},
+{
+"id": 110,
+"section": "Artificial Intelligence and Intelligence Analytics",
+"title": "Automated anomaly detection"
+},
+{
+"id": 111,
+"section": "Artificial Intelligence and Intelligence Analytics",
+"title": "Illegal mining risk prediction"
+},
+{
+"id": 112,
+"section": "Artificial Intelligence and Intelligence Analytics",
+"title": "Mineral production forecasting"
+},
+{
+"id": 113,
+"section": "Artificial Intelligence and Intelligence Analytics",
+"title": "Revenue leakage prediction"
+},
+{
+"id": 114,
+"section": "Artificial Intelligence and Intelligence Analytics",
+"title": "Export fraud risk scoring"
+},
+{
+"id": 115,
+"section": "Artificial Intelligence and Intelligence Analytics",
+"title": "Mining company compliance scoring"
+},
+{
+"id": 116,
+"section": "Artificial Intelligence and Intelligence Analytics",
+"title": "Geological prospectivity intelligence"
+},
+{
+"id": 117,
+"section": "Artificial Intelligence and Intelligence Analytics",
+"title": "Mineral demand forecasting"
+},
+{
+"id": 118,
+"section": "Artificial Intelligence and Intelligence Analytics",
+"title": "International mineral market intelligence"
+},
+{
+"id": 119,
+"section": "Artificial Intelligence and Intelligence Analytics",
+"title": "Mineral price forecasting"
+},
+{
+"id": 120,
+"section": "Artificial Intelligence and Intelligence Analytics",
+"title": "Automated regulatory compliance analysis"
+},
+{
+"id": 121,
+"section": "Artificial Intelligence and Intelligence Analytics",
+"title": "AI-generated inspection reports"
+},
+{
+"id": 122,
+"section": "Artificial Intelligence and Intelligence Analytics",
+"title": "Natural-language querying of national mineral data"
+},
+{
+"id": 123,
+"section": "Artificial Intelligence and Intelligence Analytics",
+"title": "AI-assisted investigation case prioritisation"
+},
+{
+"id": 124,
+"section": "Artificial Intelligence and Intelligence Analytics",
+"title": "National mineral resource decision-support engine"
+},
+{
+"id": 125,
+"section": "Government Agency Integrations",
+"title": "Kenya Revenue Authority (KRA) integration"
+},
+{
+"id": 126,
+"section": "Government Agency Integrations",
+"title": "National Treasury integration"
+},
+{
+"id": 127,
+"section": "Government Agency Integrations",
+"title": "Ministry responsible for Mining integration"
+},
+{
+"id": 128,
+"section": "Government Agency Integrations",
+"title": "National Environment Management Authority (NEMA) integration"
+},
+{
+"id": 129,
+"section": "Government Agency Integrations",
+"title": "Kenya Ports Authority (KPA) integration"
+},
+{
+"id": 130,
+"section": "Government Agency Integrations",
+"title": "Kenya Revenue Authority Customs integration"
+},
+{
+"id": 131,
+"section": "Government Agency Integrations",
+"title": "Kenya National Bureau of Statistics (KNBS) integration"
+},
+{
+"id": 132,
+"section": "Government Agency Integrations",
+"title": "National Land Commission integration"
+},
+{
+"id": 133,
+"section": "Government Agency Integrations",
+"title": "Ministry responsible for Lands integration"
+},
+{
+"id": 134,
+"section": "Government Agency Integrations",
+"title": "County government integration"
+},
+{
+"id": 135,
+"section": "Government Agency Integrations",
+"title": "Kenya National Highways Authority integration for relevant mineral transport corridors"
+},
+{
+"id": 136,
+"section": "Government Agency Integrations",
+"title": "Kenya Bureau of Standards (KEBS) integration"
+},
+{
+"id": 137,
+"section": "Government Agency Integrations",
+"title": "Government payment gateway integration"
+},
+{
+"id": 138,
+"section": "Government Agency Integrations",
+"title": "National government identity verification integration"
+},
+{
+"id": 139,
+"section": "Government Agency Integrations",
+"title": "Government document verification integration"
+},
+{
+"id": 140,
+"section": "Government Agency Integrations",
+"title": "Inter-agency intelligence exchange"
+},
+{
+"id": 141,
+"section": "Environmental Protection and Climate Intelligence",
+"title": "Environmental impact assessment registry"
+},
+{
+"id": 142,
+"section": "Environmental Protection and Climate Intelligence",
+"title": "Environmental licence management"
+},
+{
+"id": 143,
+"section": "Environmental Protection and Climate Intelligence",
+"title": "Mining environmental compliance monitoring"
+},
+{
+"id": 144,
+"section": "Environmental Protection and Climate Intelligence",
+"title": "Water quality monitoring"
+},
+{
+"id": 145,
+"section": "Environmental Protection and Climate Intelligence",
+"title": "Air pollution monitoring"
+},
+{
+"id": 146,
+"section": "Environmental Protection and Climate Intelligence",
+"title": "Soil contamination monitoring"
+},
+{
+"id": 147,
+"section": "Environmental Protection and Climate Intelligence",
+"title": "Mine waste management"
+},
+{
+"id": 148,
+"section": "Environmental Protection and Climate Intelligence",
+"title": "Tailings dam monitoring"
+},
+{
+"id": 149,
+"section": "Environmental Protection and Climate Intelligence",
+"title": "Mine rehabilitation tracking"
+},
+{
+"id": 150,
+"section": "Environmental Protection and Climate Intelligence",
+"title": "Environmental restoration cost estimation"
+},
+{
+"id": 151,
+"section": "Environmental Protection and Climate Intelligence",
+"title": "Carbon emissions monitoring"
+},
+{
+"id": 152,
+"section": "Environmental Protection and Climate Intelligence",
+"title": "Mining water consumption monitoring"
+},
+{
+"id": 153,
+"section": "Environmental Protection and Climate Intelligence",
+"title": "Biodiversity impact monitoring"
+},
+{
+"id": 154,
+"section": "Environmental Protection and Climate Intelligence",
+"title": "Environmental violation alerts"
+},
+{
+"id": 155,
+"section": "Environmental Protection and Climate Intelligence",
+"title": "Environmental compliance scoring"
+},
+{
+"id": 156,
+"section": "Environmental Protection and Climate Intelligence",
+"title": "Climate risk assessment for mining operations"
+},
+{
+"id": 157,
+"section": "National Mineral Transportation and Logistics",
+"title": "Mineral transport permit management"
+},
+{
+"id": 158,
+"section": "National Mineral Transportation and Logistics",
+"title": "Registered mineral transporters"
+},
+{
+"id": 159,
+"section": "National Mineral Transportation and Logistics",
+"title": "Vehicle and transporter verification"
+},
+{
+"id": 160,
+"section": "National Mineral Transportation and Logistics",
+"title": "GPS mineral shipment tracking"
+},
+{
+"id": 161,
+"section": "National Mineral Transportation and Logistics",
+"title": "Digital transit permits"
+},
+{
+"id": 162,
+"section": "National Mineral Transportation and Logistics",
+"title": "Mineral cargo verification checkpoints"
+},
+{
+"id": 163,
+"section": "National Mineral Transportation and Logistics",
+"title": "Transport route monitoring"
+},
+{
+"id": 164,
+"section": "National Mineral Transportation and Logistics",
+"title": "Mineral shipment weight reconciliation"
+},
+{
+"id": 165,
+"section": "National Mineral Transportation and Logistics",
+"title": "Transit permit expiry monitoring"
+},
+{
+"id": 166,
+"section": "National Mineral Transportation and Logistics",
+"title": "Suspicious route deviation detection"
+},
+{
+"id": 167,
+"section": "National Mineral Transportation and Logistics",
+"title": "Port mineral cargo reconciliation"
+},
+{
+"id": 168,
+"section": "National Mineral Transportation and Logistics",
+"title": "Cross-border shipment verification"
+},
+{
+"id": 169,
+"section": "National Mineral Transportation and Logistics",
+"title": "Mineral transport cost analytics"
+},
+{
+"id": 170,
+"section": "National Mineral Transportation and Logistics",
+"title": "Digital delivery confirmation"
+},
+{
+"id": 171,
+"section": "National Mineral Market Intelligence",
+"title": "International mineral prices dashboard"
+},
+{
+"id": 172,
+"section": "National Mineral Market Intelligence",
+"title": "Global mineral demand forecasting"
+},
+{
+"id": 173,
+"section": "National Mineral Market Intelligence",
+"title": "Global mineral supply monitoring"
+},
+{
+"id": 174,
+"section": "National Mineral Market Intelligence",
+"title": "International mineral trade analytics"
+},
+{
+"id": 175,
+"section": "National Mineral Market Intelligence",
+"title": "Mineral export destination analysis"
+},
+{
+"id": 176,
+"section": "National Mineral Market Intelligence",
+"title": "Kenya's mineral export competitiveness index"
+},
+{
+"id": 177,
+"section": "National Mineral Market Intelligence",
+"title": "Mineral market opportunity identification"
+},
+{
+"id": 178,
+"section": "National Mineral Market Intelligence",
+"title": "International mining investment tracking"
+},
+{
+"id": 179,
+"section": "National Mineral Market Intelligence",
+"title": "Mineral price fluctuation alerts"
+},
+{
+"id": 180,
+"section": "National Mineral Market Intelligence",
+"title": "Strategic mineral classification"
+},
+{
+"id": 181,
+"section": "National Mineral Market Intelligence",
+"title": "Critical minerals monitoring"
+},
+{
+"id": 182,
+"section": "National Mineral Market Intelligence",
+"title": "Domestic mineral consumption analytics"
+},
+{
+"id": 183,
+"section": "National Mineral Market Intelligence",
+"title": "Import substitution opportunity analysis"
+},
+{
+"id": 184,
+"section": "National Mineral Market Intelligence",
+"title": "Mineral value addition performance monitoring"
+},
+{
+"id": 185,
+"section": "Artisanal and Small-Scale Mining",
+"title": "Artisanal miner registration"
+},
+{
+"id": 186,
+"section": "Artisanal and Small-Scale Mining",
+"title": "Mining cooperative registration"
+},
+{
+"id": 187,
+"section": "Artisanal and Small-Scale Mining",
+"title": "Small-scale mining permits"
+},
+{
+"id": 188,
+"section": "Artisanal and Small-Scale Mining",
+"title": "Digital miner identification"
+},
+{
+"id": 189,
+"section": "Artisanal and Small-Scale Mining",
+"title": "Artisanal mining site mapping"
+},
+{
+"id": 190,
+"section": "Artisanal and Small-Scale Mining",
+"title": "Daily production reporting"
+},
+{
+"id": 191,
+"section": "Artisanal and Small-Scale Mining",
+"title": "Mineral buying centre registration"
+},
+{
+"id": 192,
+"section": "Artisanal and Small-Scale Mining",
+"title": "Licensed mineral dealer management"
+},
+{
+"id": 193,
+"section": "Artisanal and Small-Scale Mining",
+"title": "Artisanal mineral traceability"
+},
+{
+"id": 194,
+"section": "Artisanal and Small-Scale Mining",
+"title": "Occupational safety monitoring"
+},
+{
+"id": 195,
+"section": "Artisanal and Small-Scale Mining",
+"title": "Training and certification records"
+},
+{
+"id": 196,
+"section": "Artisanal and Small-Scale Mining",
+"title": "Formalisation progress dashboard"
+},
+{
+"id": 197,
+"section": "Artisanal and Small-Scale Mining",
+"title": "Artisanal mining income analytics"
+},
+{
+"id": 198,
+"section": "Artisanal and Small-Scale Mining",
+"title": "Community benefit monitoring"
+},
+{
+"id": 199,
+"section": "Investigations, Enforcement and Compliance",
+"title": "Digital mining investigation management"
+},
+{
+"id": 200,
+"section": "Investigations, Enforcement and Compliance",
+"title": "Investigation case files"
+},
+{
+"id": 201,
+"section": "Investigations, Enforcement and Compliance",
+"title": "Evidence management"
+},
+{
+"id": 202,
+"section": "Investigations, Enforcement and Compliance",
+"title": "Digital evidence timestamps and integrity verification"
+},
+{
+"id": 203,
+"section": "Investigations, Enforcement and Compliance",
+"title": "Inspection scheduling"
+},
+{
+"id": 204,
+"section": "Investigations, Enforcement and Compliance",
+"title": "Inspector assignment management"
+},
+{
+"id": 205,
+"section": "Investigations, Enforcement and Compliance",
+"title": "Violation tracking"
+},
+{
+"id": 206,
+"section": "Investigations, Enforcement and Compliance",
+"title": "Compliance notices"
+},
+{
+"id": 207,
+"section": "Investigations, Enforcement and Compliance",
+"title": "Penalty assessment records"
+},
+{
+"id": 208,
+"section": "Investigations, Enforcement and Compliance",
+"title": "Licence suspension and cancellation workflow"
+},
+{
+"id": 209,
+"section": "Investigations, Enforcement and Compliance",
+"title": "Enforcement action tracking"
+},
+{
+"id": 210,
+"section": "Investigations, Enforcement and Compliance",
+"title": "Repeat-offender identification"
+},
+{
+"id": 211,
+"section": "Investigations, Enforcement and Compliance",
+"title": "Whistleblower reporting portal"
+},
+{
+"id": 212,
+"section": "Investigations, Enforcement and Compliance",
+"title": "Protected confidential reporting"
+},
+{
+"id": 213,
+"section": "Investigations, Enforcement and Compliance",
+"title": "Investigation performance dashboard"
+},
+{
+"id": 214,
+"section": "Investigations, Enforcement and Compliance",
+"title": "Inter-agency case referrals"
+},
+{
+"id": 215,
+"section": "National Mineral Investment and Economic Planning",
+"title": "National mineral investment portal"
+},
+{
+"id": 216,
+"section": "National Mineral Investment and Economic Planning",
+"title": "Mining investment opportunity catalogue"
+},
+{
+"id": 217,
+"section": "National Mineral Investment and Economic Planning",
+"title": "Mineral deposit investment profiles"
+},
+{
+"id": 218,
+"section": "National Mineral Investment and Economic Planning",
+"title": "Mining project registration"
+},
+{
+"id": 219,
+"section": "National Mineral Investment and Economic Planning",
+"title": "Mining project progress tracking"
+},
+{
+"id": 220,
+"section": "National Mineral Investment and Economic Planning",
+"title": "Investor due diligence workspace"
+},
+{
+"id": 221,
+"section": "National Mineral Investment and Economic Planning",
+"title": "Mineral infrastructure requirements assessment"
+},
+{
+"id": 222,
+"section": "National Mineral Investment and Economic Planning",
+"title": "Processing plant investment opportunities"
+},
+{
+"id": 223,
+"section": "National Mineral Investment and Economic Planning",
+"title": "Mineral value addition investment analysis"
+},
+{
+"id": 224,
+"section": "National Mineral Investment and Economic Planning",
+"title": "Employment creation analytics"
+},
+{
+"id": 225,
+"section": "National Mineral Investment and Economic Planning",
+"title": "Local content monitoring"
+},
+{
+"id": 226,
+"section": "National Mineral Investment and Economic Planning",
+"title": "Mining community development tracking"
+},
+{
+"id": 227,
+"section": "National Mineral Investment and Economic Planning",
+"title": "Mining sector GDP contribution analytics"
+},
+{
+"id": 228,
+"section": "National Mineral Investment and Economic Planning",
+"title": "National mineral development strategy dashboard"
+},
+{
+"id": 229,
+"section": "Public Transparency and Citizen Participation",
+"title": "Public mineral resource map"
+},
+{
+"id": 230,
+"section": "Public Transparency and Citizen Participation",
+"title": "Public mining licence search"
+},
+{
+"id": 231,
+"section": "Public Transparency and Citizen Participation",
+"title": "Public mining company registry"
+},
+{
+"id": 232,
+"section": "Public Transparency and Citizen Participation",
+"title": "Public mineral production statistics"
+},
+{
+"id": 233,
+"section": "Public Transparency and Citizen Participation",
+"title": "Public royalty revenue statistics"
+},
+{
+"id": 234,
+"section": "Public Transparency and Citizen Participation",
+"title": "Public mining project register"
+},
+{
+"id": 235,
+"section": "Public Transparency and Citizen Participation",
+"title": "Community environmental complaints portal"
+},
+{
+"id": 236,
+"section": "Public Transparency and Citizen Participation",
+"title": "Public mining compliance reports"
+},
+{
+"id": 237,
+"section": "Public Transparency and Citizen Participation",
+"title": "Public contract and concession disclosures, subject to applicable law"
+},
+{
+"id": 238,
+"section": "Public Transparency and Citizen Participation",
+"title": "Public mineral export statistics"
+},
+{
+"id": 239,
+"section": "Public Transparency and Citizen Participation",
+"title": "Community development expenditure reports"
+},
+{
+"id": 240,
+"section": "Public Transparency and Citizen Participation",
+"title": "Open-data API for approved public datasets"
+},
+{
+"id": 241,
+"section": "National Command and Control Dashboard",
+"title": "National mineral situation room"
+},
+{
+"id": 242,
+"section": "National Command and Control Dashboard",
+"title": "Real-time operational alerts"
+},
+{
+"id": 243,
+"section": "National Command and Control Dashboard",
+"title": "National mining activity map"
+},
+{
+"id": 244,
+"section": "National Command and Control Dashboard",
+"title": "National production dashboard"
+},
+{
+"id": 245,
+"section": "National Command and Control Dashboard",
+"title": "National mineral revenue dashboard"
+},
+{
+"id": 246,
+"section": "National Command and Control Dashboard",
+"title": "National export dashboard"
+},
+{
+"id": 247,
+"section": "National Command and Control Dashboard",
+"title": "National environmental risk dashboard"
+},
+{
+"id": 248,
+"section": "National Command and Control Dashboard",
+"title": "County mineral performance rankings"
+},
+{
+"id": 249,
+"section": "National Command and Control Dashboard",
+"title": "Mining company performance rankings"
+},
+{
+"id": 250,
+"section": "National Command and Control Dashboard",
+"title": "Strategic mineral availability dashboard"
+},
+{
+"id": 251,
+"section": "National Command and Control Dashboard",
+"title": "National mineral stockpile monitoring"
+},
+{
+"id": 252,
+"section": "National Command and Control Dashboard",
+"title": "Government decision-support reports"
+},
+{
+"id": 253,
+"section": "National Command and Control Dashboard",
+"title": "Emergency incident monitoring"
+},
+{
+"id": 254,
+"section": "National Command and Control Dashboard",
+"title": "Executive briefing generator"
+},
+{
+"id": 255,
+"section": "Advanced Infrastructure and Cybersecurity",
+"title": "PostgreSQL with PostGIS"
+},
+{
+"id": 256,
+"section": "Advanced Infrastructure and Cybersecurity",
+"title": "Distributed data architecture"
+},
+{
+"id": 257,
+"section": "Advanced Infrastructure and Cybersecurity",
+"title": "High-availability database cluster"
+},
+{
+"id": 258,
+"section": "Advanced Infrastructure and Cybersecurity",
+"title": "Automated encrypted backups"
+},
+{
+"id": 259,
+"section": "Advanced Infrastructure and Cybersecurity",
+"title": "Disaster recovery infrastructure"
+},
+{
+"id": 260,
+"section": "Advanced Infrastructure and Cybersecurity",
+"title": "Multi-region or geographically separated backup"
+},
+{
+"id": 261,
+"section": "Advanced Infrastructure and Cybersecurity",
+"title": "Centralised identity and access management"
+},
+{
+"id": 262,
+"section": "Advanced Infrastructure and Cybersecurity",
+"title": "Hardware security module (HSM) for cryptographic key protection"
+},
+{
+"id": 263,
+"section": "Advanced Infrastructure and Cybersecurity",
+"title": "Zero-trust security architecture"
+},
+{
+"id": 264,
+"section": "Advanced Infrastructure and Cybersecurity",
+"title": "Centralised security information and event management (SIEM)"
+},
+{
+"id": 265,
+"section": "Advanced Infrastructure and Cybersecurity",
+"title": "Intrusion detection and prevention"
+},
+{
+"id": 266,
+"section": "Advanced Infrastructure and Cybersecurity",
+"title": "API security management"
+},
+{
+"id": 267,
+"section": "Advanced Infrastructure and Cybersecurity",
+"title": "Distributed rate limiting"
+},
+{
+"id": 268,
+"section": "Advanced Infrastructure and Cybersecurity",
+"title": "Secrets management"
+},
+{
+"id": 269,
+"section": "Advanced Infrastructure and Cybersecurity",
+"title": "Database encryption at rest"
+},
+{
+"id": 270,
+"section": "Advanced Infrastructure and Cybersecurity",
+"title": "Encryption in transit"
+},
+{
+"id": 271,
+"section": "Advanced Infrastructure and Cybersecurity",
+"title": "Immutable audit evidence storage"
+},
+{
+"id": 272,
+"section": "Advanced Infrastructure and Cybersecurity",
+"title": "Software supply-chain security"
+},
+{
+"id": 273,
+"section": "Advanced Infrastructure and Cybersecurity",
+"title": "Vulnerability scanning"
+},
+{
+"id": 274,
+"section": "Advanced Infrastructure and Cybersecurity",
+"title": "Independent penetration testing"
+},
+{
+"id": 275,
+"section": "Advanced Infrastructure and Cybersecurity",
+"title": "Disaster recovery exercises"
+},
+{
+"id": 276,
+"section": "Advanced Infrastructure and Cybersecurity",
+"title": "Infrastructure monitoring"
+},
+{
+"id": 277,
+"section": "Advanced Infrastructure and Cybersecurity",
+"title": "Automated deployment and rollback"
+},
+{
+"id": 278,
+"section": "Advanced Infrastructure and Cybersecurity",
+"title": "Continuous integration and security testing"
+},
+{
+"id": 279,
+"section": "Mobile Field Operations",
+"title": "Android mining inspector application"
+},
+{
+"id": 280,
+"section": "Mobile Field Operations",
+"title": "Offline inspection capability"
+},
+{
+"id": 281,
+"section": "Mobile Field Operations",
+"title": "Offline mineral production reporting"
+},
+{
+"id": 282,
+"section": "Mobile Field Operations",
+"title": "GPS-tagged field evidence"
+},
+{
+"id": 283,
+"section": "Mobile Field Operations",
+"title": "Geotagged photographic evidence"
+},
+{
+"id": 284,
+"section": "Mobile Field Operations",
+"title": "Digital inspection signatures"
+},
+{
+"id": 285,
+"section": "Mobile Field Operations",
+"title": "Mobile licence verification"
+},
+{
+"id": 286,
+"section": "Mobile Field Operations",
+"title": "QR mineral batch scanning"
+},
+{
+"id": 287,
+"section": "Mobile Field Operations",
+"title": "Digital inspection checklists"
+},
+{
+"id": 288,
+"section": "Mobile Field Operations",
+"title": "Automatic data synchronisation"
+},
+{
+"id": 289,
+"section": "Mobile Field Operations",
+"title": "Inspector assignment management"
+},
+{
+"id": 290,
+"section": "Mobile Field Operations",
+"title": "Field incident reporting"
+},
+{
+"id": 291,
+"section": "Mobile Field Operations",
+"title": "Device registration and revocation"
+},
+{
+"id": 292,
+"section": "Mobile Field Operations",
+"title": "Encrypted local data storage"
+},
+{
+"id": 293,
+"section": "Advanced Sovereign AI Infrastructure",
+"title": "National mineral knowledge graph"
+},
+{
+"id": 294,
+"section": "Advanced Sovereign AI Infrastructure",
+"title": "Government-controlled AI inference infrastructure"
+},
+{
+"id": 295,
+"section": "Advanced Sovereign AI Infrastructure",
+"title": "Locally hosted language models"
+},
+{
+"id": 296,
+"section": "Advanced Sovereign AI Infrastructure",
+"title": "AI-assisted national mineral research"
+},
+{
+"id": 297,
+"section": "Advanced Sovereign AI Infrastructure",
+"title": "Multi-agent intelligence architecture"
+},
+{
+"id": 298,
+"section": "Advanced Sovereign AI Infrastructure",
+"title": "Automated data quality monitoring"
+},
+{
+"id": 299,
+"section": "Advanced Sovereign AI Infrastructure",
+"title": "Cross-agency mineral intelligence analysis"
+},
+{
+"id": 300,
+"section": "Advanced Sovereign AI Infrastructure",
+"title": "AI-generated national resource forecasts"
+},
+{
+"id": 301,
+"section": "Advanced Sovereign AI Infrastructure",
+"title": "AI-assisted policy impact simulations"
+},
+{
+"id": 302,
+"section": "Advanced Sovereign AI Infrastructure",
+"title": "Automated mineral market intelligence reports"
+},
+{
+"id": 303,
+"section": "Advanced Sovereign AI Infrastructure",
+"title": "AI decision explanation and evidence citations"
+},
+{
+"id": 304,
+"section": "Advanced Sovereign AI Infrastructure",
+"title": "Model performance monitoring"
+},
+{
+"id": 305,
+"section": "Advanced Sovereign AI Infrastructure",
+"title": "AI model version management"
+},
+{
+"id": 306,
+"section": "Advanced Sovereign AI Infrastructure",
+"title": "Human approval workflows"
+},
+{
+"id": 307,
+"section": "Advanced Sovereign AI Infrastructure",
+"title": "AI output auditing"
+},
+{
+"id": 308,
+"section": "Advanced Sovereign AI Infrastructure",
+"title": "AI security and adversarial testing"
+},
+{
+"id": 309,
+"section": "Advanced Sovereign AI Infrastructure",
+"title": "Strict separation between AI recommendations and legally authorised government actions"
+},
+{
+"id": 310,
+"section": "Additional Advanced National Resource Capabilities",
+"title": "National mineral digital twin"
+},
+{
+"id": 311,
+"section": "Additional Advanced National Resource Capabilities",
+"title": "Three-dimensional national mineral resource model"
+},
+{
+"id": 312,
+"section": "Additional Advanced National Resource Capabilities",
+"title": "Mineral deposit depletion simulation"
+},
+{
+"id": 313,
+"section": "Additional Advanced National Resource Capabilities",
+"title": "National mineral supply and demand simulator"
+},
+{
+"id": 314,
+"section": "Additional Advanced National Resource Capabilities",
+"title": "Mining infrastructure planning simulator"
+},
+{
+"id": 315,
+"section": "Additional Advanced National Resource Capabilities",
+"title": "Mineral processing efficiency simulator"
+},
+{
+"id": 316,
+"section": "Additional Advanced National Resource Capabilities",
+"title": "National mineral revenue scenario modelling"
+},
+{
+"id": 317,
+"section": "Additional Advanced National Resource Capabilities",
+"title": "Mining policy impact simulator"
+},
+{
+"id": 318,
+"section": "Additional Advanced National Resource Capabilities",
+"title": "Strategic mineral reserve planning"
+},
+{
+"id": 319,
+"section": "Additional Advanced National Resource Capabilities",
+"title": "National mineral security risk assessment"
+},
+{
+"id": 320,
+"section": "Additional Advanced National Resource Capabilities",
+"title": "Cross-border mineral trade intelligence"
+},
+{
+"id": 321,
+"section": "Additional Advanced National Resource Capabilities",
+"title": "Regional East African mineral intelligence exchange"
+},
+{
+"id": 322,
+"section": "Additional Advanced National Resource Capabilities",
+"title": "Historical mineral production forecasting"
+},
+{
+"id": 323,
+"section": "Additional Advanced National Resource Capabilities",
+"title": "Automated annual mineral sector reports"
+},
+{
+"id": 324,
+"section": "Additional Advanced National Resource Capabilities",
+"title": "National mineral resource valuation engine"
+}
+]

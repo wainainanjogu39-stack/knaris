@@ -1,0 +1,125 @@
+"""Synthetic demo data for the KNARIS 2.0 registers. ALL VALUES ARE FICTIONAL."""
+from . import resources, state
+
+
+def _role(res):
+    w = sorted(resources.RES[res]["w"])
+    return "mining_officer" if "mining_officer" in w else next(r for r in w if r not in ("company_admin", "exporter"))
+
+
+def seed2():
+    def mk(res, **f):
+        return resources.create(res, {"u": "seed", "r": _role(res)}, {k: v for k, v in f.items() if v is not None})["ref"]
+    op1, op2 = "KN-CO-000001", "KN-CO-000002"
+    st1, lic1, con1, exp1, b1 = "KN-MINE-000001", "KN-LIC-000001", "KN-CON-000001", "KN-EXP-000001", "KN-EXT-000001"
+    d1 = mk("deposits", name="DEMO Kwale Dune Deposit", mineral="titanium", county="Kwale", lat=-4.28, lon=39.55, deposit_type="heavy mineral sands", stage="producing")
+    d2 = mk("deposits", name="DEMO Migori Greenstone Belt", mineral="gold", county="Migori", lat=-1.07, lon=34.47, deposit_type="orogenic", stage="prospect")
+    mk("resource-estimates", deposit_id=d1, category="measured", tonnage_t=12_000_000, grade=3.5, grade_unit="% heavy minerals", density=2.2, estimated_on="2026-03-01")
+    mk("resource-estimates", deposit_id=d1, category="inferred", tonnage_t=8_000_000, grade=2.8)
+    mk("resource-estimates", deposit_id=d2, category="indicated", tonnage_t=1_500_000, grade=4.2, grade_unit="g/t")
+    h1 = mk("drill-holes", deposit_id=d1, hole_id="DH-001", lat=-4.2805, lon=39.5503, collar_elev=40, depth_m=60, azimuth=90, dip=70)
+    h2 = mk("drill-holes", deposit_id=d1, hole_id="DH-002", lat=-4.2795, lon=39.5512, collar_elev=38, depth_m=45, azimuth=0, dip=90)
+    for h in (h1, h2):
+        mk("drill-intervals", hole_id=h, from_m=0, to_m=15, lithology="overburden", grade=0.2)
+        mk("drill-intervals", hole_id=h, from_m=15, to_m=40, lithology="mineralised sand", grade=4.1)
+    mk("core-samples", hole_id=h1, from_m=15, to_m=20, box_no="B7", storage_location="DEMO core shed", state="stored")
+    for v in (96, 101, 99, 104, 98, 102, 100, 520):  # last value is a deliberate geochemical anomaly
+        mk("geochemical-samples", deposit_id=d1, lat=-4.28 + 0.01 * (v % 5), lon=39.55, element="TiO2", value=v, unit="ppm", lab="DEMO Lab", sampled_on="2026-06-01")
+    mk("geophysical-surveys", title="DEMO airborne magnetic survey", method="magnetics", county="Kwale", lat=-4.15, lon=39.60, anomaly_score=0.8, summary="Strong linear anomaly NE of deposit")
+    mk("geological-surveys", title="DEMO coastal sands survey", county="Kwale", survey_type="regional", year=2024, agency="DEMO Geological Survey")
+    mk("exploration-activities", licence_id=lic1, deposit_id=d1, activity="drilling campaign", year=2025, operator_name="DEMO Kwale Titanium Ltd", spend_kes=45_000_000)
+    mk("discovery-reports", title="DEMO new heavy-mineral occurrence", mineral="titanium", county="Kwale", lat=-4.1, lon=39.62, reported_by="DEMO prospector")
+    mk("ownership-records", operator_id=op1, owner_name="DEMO Holdings Ltd", share_pct=60, ownership_type="direct", pep="no")
+    mk("ownership-records", operator_id=op1, owner_name="DEMO Nominee Trust", share_pct=40, ownership_type="nominee", pep="unknown")
+    mk("concession-history", licence_id=lic1, event="granted", to_party="DEMO Kwale Titanium Ltd", event_date="2026-01-01")
+    mk("illegal-mining-locations", county="Kwale", lat=-4.35, lon=39.40, mineral="titanium", source="satellite", severity="high")
+    for y, q in ((2021, 900_000), (2022, 950_000), (2023, 1_000_000), (2024, 1_100_000), (2025, 1_200_000)):
+        mk("historical-production", mineral="titanium", year=y, county="Kwale", quantity=q, unit="kg", source="DEMO")
+    for m, pr in (("2026-07-01", 40), ("2026-08-01", 41), ("2026-09-01", 42), ("2026-10-01", 40), ("2026-11-01", 38), ("2026-12-01", 30)):
+        resources.create("market-prices", {"u": "seed", "r": "revenue_officer"}, {"mineral": "titanium", "as_of": m, "price": pr, "price_unit": "kg", "currency": "KES", "source": "DEMO feed", "kind": "international"})
+    resources.create("market-prices", {"u": "seed", "r": "revenue_officer"}, {"mineral": "gold", "as_of": "2026-12-01", "price": 7_000_000, "price_unit": "kg", "currency": "KES", "source": "DEMO feed"})
+    # environment
+    mk("env-limits", kind="water", parameter="turbidity", max_value=50, unit="NTU", standard="DEMO standard")
+    mk("env-monitoring", site_id=st1, kind="water", parameter="turbidity", value=35, unit="NTU", measured_on="2026-11-01")
+    mk("env-monitoring", site_id=st1, kind="water", parameter="turbidity", value=80, unit="NTU", measured_on="2026-12-01")
+    mk("env-monitoring", site_id=st1, kind="emissions", parameter="PM10", value=60, unit="ug/m3", measured_on="2026-12-01")
+    mk("eia-registry", operator_id=op1, project_name="DEMO Kwale expansion", eia_no="EIA-DEMO-1", eia_status="approved", approved_on="2025-05-01")
+    mk("environmental-licences", operator_id=op1, licence_no="EL-DEMO-1", issued_on="2026-01-01", valid_to="2027-12-31")
+    dam = mk("tailings-dams", site_id=st1, name="DEMO TSF-1", capacity_m3=500000, current_volume_m3=420000, freeboard_m=2.0)
+    mk("tailings-readings", dam_id=dam, freeboard_m=0.6, seepage_lps=1.2, read_on="2026-12-10")
+    mk("rehabilitation", site_id=st1, area_ha=12, planned_cost_kes=9_600_000, spent_kes=1_000_000, bond_kes=3_000_000, progress_pct=15, year=2026)
+    mk("mine-waste", site_id=st1, waste_type="overburden", quantity_t=50000, disposal_method="stockpile", reported_on="2026-12-01")
+    mk("county-hazards", county="Kwale", flood=0.7, drought=0.3, heat=0.5, landslide=0.2, source="DEMO climate authority")
+    for dte, nd, ar, tb in (("2026-03-01", 0.62, 10, 30), ("2026-12-01", 0.41, 14, 70)):
+        mk("imagery-observations", site_id=st1, licence_id=lic1, obs_date=dte, metric="ndvi", value=nd, source="DEMO imagery")
+        mk("imagery-observations", site_id=st1, licence_id=lic1, obs_date=dte, metric="excavated_area_ha", value=ar, source="DEMO imagery")
+        mk("imagery-observations", site_id=st1, licence_id=lic1, obs_date=dte, metric="turbidity", value=tb, source="DEMO imagery")
+    # operations
+    eq = mk("equipment", operator_id=op1, site_id=st1, type="excavator", make="DEMO", serial="EX-0001")
+    mk("equipment-hours", equipment_id=eq, date="2026-12-01", hours=9, fuel_l=380)
+    mk("equipment-pings", equipment_id=eq, lat=-4.28, lon=39.55, ts="2026-12-01T08:00:00Z")
+    mk("safety-reports", site_id=st1, category="hazard", description="Unprotected pit edge", severity="medium")
+    mk("accidents", site_id=st1, occurred_on="2026-11-20", severity="minor", injured=1, fatalities=0, cause="slip", description="Worker slipped on wet ramp")
+    mk("workers", operator_id=op1, name="DEMO Worker", id_no="00000000", role="driver", medical_cert_expiry="2026-06-30", safety_cert_expiry="2027-06-30")
+    # processing & traceability
+    p1 = mk("processing-plants", operator_id=op1, name="DEMO Concentrator", county="Kwale", plant_type="concentrator", capacity_t_per_day=500, licence_no="PL-1", licence_valid_to="2027-12-31")
+    p2 = mk("processing-plants", operator_id=op2, name="DEMO Old Plant", county="Migori", plant_type="refinery", capacity_t_per_day=50, licence_no="PL-2", licence_valid_to="2025-01-01")
+    mk("ore-intake", plant_id=p1, consignment_id=con1, quantity=1000, unit="kg", grade=3.5, received_on="2026-12-05")
+    mk("ore-intake", plant_id=p2, quantity=200, unit="kg", received_on="2026-12-05")
+    mk("concentrate-production", plant_id=p1, product="ilmenite concentrate", quantity=800, unit="kg", grade=52, produced_on="2026-12-06")
+    mk("refinery-runs", plant_id=p1, run_type="refining", input_qty=800, output_qty=760, unit="kg", purity_pct=99.1, run_date="2026-12-07")
+    mk("stockpiles", operator_id=op1, location="DEMO yard", product="titanium", quantity=100, unit="kg", as_of="2026-12-10")
+    mk("finished-products", plant_id=p1, product="titanium dioxide", purity_pct=99.1, quantity=760, unit="kg", batch_code="FP-1", standard_ref="KS-DEMO")
+    mk("industrial-consumption", sector="paints", mineral="titanium", year=2025, quantity=1200, unit="t", source="DEMO")
+    mk("transformation-records", plant_id=p1, input_product="ilmenite", output_product="titanium dioxide", input_qty=800, output_qty=760, unit="kg")
+    mk("warehouses", operator_id=op1, name="DEMO Bonded Warehouse", county="Mombasa", capacity_t=2000, licence_no="WH-1")
+    mk("custody-events", batch_id=b1, stage="mine", from_party="DEMO Kwale Titanium Ltd", to_party="DEMO Haulage", location="Kwale", quantity=1180, unit="kg")
+    mk("custody-events", batch_id=b1, stage="warehouse", from_party="DEMO Haulage", to_party="DEMO Bonded Warehouse", location="Mombasa", quantity=1180, unit="kg")
+    mk("ownership-transfers", batch_id=b1, from_party="DEMO Kwale Titanium Ltd", to_party="DEMO Buyer", quantity=1180, unit="kg", transfer_date="2026-12-08", price=47000)
+    tr = mk("transporters", name="DEMO Haulage Ltd", reg_no="TR-1", licence_valid_to="2028-12-31", county="Kwale")
+    ve = mk("vehicles", transporter_id=tr, reg_no="KXX 000X", vehicle_type="tipper", capacity_t=30, verified="yes")
+    tp = mk("transit-permits", consignment_id=con1, transporter_id=tr, vehicle_id=ve, route="-4.28,39.55; -4.05,39.67; -4.04,39.66", origin="Kwale", destination="Mombasa Port", issued_on="2026-12-05", valid_to="2027-12-31", cost_kes=50000)
+    mk("gps-pings", permit_id=tp, lat=-4.20, lon=39.60, ts="2026-12-05T09:00:00Z")
+    mk("gps-pings", permit_id=tp, lat=-3.50, lon=39.20, ts="2026-12-05T11:00:00Z")  # far off the permitted corridor
+    mk("checkpoints", permit_id=tp, checkpoint="DEMO weighbridge", verified_weight=1100, unit="kg", result="discrepancy")
+    mk("delivery-confirmations", permit_id=tp, received_by="DEMO Port Clerk", received_weight=950, unit="kg", received_on="2026-12-06")
+    mk("port-cargo", export_id=exp1, port="Mombasa", cargo_weight=900, unit="kg", loaded_on="2026-12-07", vessel="DEMO Vessel", kpa_ref="KPA-DEMO")
+    mk("cross-border-movements", consignment_id=con1, border_post="DEMO Border", direction="export", country="Country X", crossed_on="2026-12-08", quantity=900, unit="kg")
+    mk("licence-fees", licence_id=lic1, fee_type="annual rental", amount_kes=50000, due_on="2026-01-31")
+    # artisanal
+    co = mk("cooperatives", name="DEMO Migori Miners Cooperative", county="Migori", reg_no="COOP-1", members=40, chair="DEMO Chair")
+    mn = mk("miners", full_name="DEMO Miner", id_no="11111111", county="Migori", phone="0700000000", cooperative_id=co)
+    mk("asm-permits", miner_id=mn, cooperative_id=co, mineral="gold", county="Migori", valid_from="2026-01-01", valid_to="2027-12-31")
+    asite = mk("asm-sites", cooperative_id=co, name="DEMO ASM pit", county="Migori", lat=-1.1, lon=34.5, mineral="gold")
+    mk("asm-daily-production", miner_id=mn, site_id=asite, date="2026-12-10", mineral="gold", quantity=0.02, unit="kg")
+    bc = mk("buying-centres", name="DEMO Buying Centre", county="Migori", licence_no="BC-1", valid_to="2027-12-31")
+    dl = mk("dealers", name="DEMO Dealer", licence_no="DL-1", county="Migori", valid_to="2027-12-31", buying_centre_id=bc)
+    mk("asm-purchases", dealer_id=dl, miner_id=mn, mineral="gold", quantity=0.02, unit="kg", price_kes=140000, date="2026-12-10")
+    mk("training-records", person_name="DEMO Miner", course="mine safety", issuer="DEMO", completed_on="2026-09-01", valid_to="2028-09-01", miner_id=mn)
+    mk("asm-income", miner_id=mn, month="2026-11", income_kes=45000, expenses_kes=12000)
+    # economy, investment, strategy
+    mk("global-supply-demand", mineral="titanium", year=2024, supply_t=9_000_000, demand_t=9_400_000, source="DEMO")
+    mk("global-supply-demand", mineral="titanium", year=2025, supply_t=9_100_000, demand_t=9_900_000, source="DEMO")
+    mk("trade-flows", mineral="titanium", year=2025, partner_country="Country X", flow="export", value_usd=4_000_000, qty_t=20000, source="DEMO")
+    mk("trade-flows", mineral="titanium", year=2025, partner_country="Country Y", flow="export", value_usd=1_000_000, qty_t=5000, source="DEMO")
+    mk("mineral-classification", mineral="titanium", **{"class": "critical"}, rationale="DEMO classification")
+    mk("value-addition-records", mineral="titanium", year=2025, raw_export_t=18000, processed_t=7000, value_added_kes=900_000_000)
+    mk("import-substitution", product="titanium dioxide pigment", annual_import_usd=12_000_000, domestic_capacity_t=2000, opportunity="DEMO local pigment plant")
+    mk("international-investments", investor="DEMO Investor Co", country="Country X", mineral="titanium", project="DEMO expansion", amount_usd=30_000_000, year=2026)
+    for y, g, m in ((2023, 14.0e12, 4.0e11), (2024, 15.2e12, 4.6e11), (2025, 16.0e12, 5.4e11)):
+        mk("economic-stats", year=y, gdp_kes=g, mining_gdp_kes=m, source="DEMO KNBS")
+    mk("investment-opportunities", title="DEMO heavy-mineral sands processing plant", mineral="titanium", county="Kwale", description="Synthetic example opportunity", stage="pre-feasibility", min_investment_usd=20_000_000, contact="invest@example.invalid", public="yes")
+    pj = mk("mining-projects", operator_id=op1, name="DEMO Kwale expansion", mineral="titanium", county="Kwale", stage="construction", capex_usd=30_000_000, jobs_planned=250, start_date="2026-03-01", progress_pct=40)
+    mk("project-milestones", project_id=pj, milestone="Plant foundations", due_on="2026-09-01", done_on="2026-09-10")
+    mk("due-diligence-items", project_id=pj, item="Title & licence verification", dd_state="verified", doc_ref="DOC-1")
+    mk("infrastructure-needs", project_id=pj, need="power", description="33kV line", est_cost_usd=1_500_000)
+    mk("employment-records", operator_id=op1, project_id=pj, year=2026, local_jobs=180, foreign_jobs=12, women_pct=28)
+    mk("local-content", operator_id=op1, year=2026, local_procurement_kes=300_000_000, total_procurement_kes=500_000_000, local_hires_pct=94)
+    mk("community-projects", operator_id=op1, county="Kwale", title="DEMO borehole programme", category="water", budget_kes=8_000_000, spent_kes=5_500_000, beneficiaries=3200, year=2026)
+    mk("strategy-goals", goal="Increase local value addition", metric="processed share of exports %", baseline=28, target=45, current=28, year=2030)
+    mk("strategic-reserves", mineral="titanium", target_t=5000, current_t=1200, location="DEMO depot", as_of="2026-12-01")
+    mk("emergencies", kind="slope failure", county="Kwale", lat=-4.3, lon=39.5, severity="high", description="DEMO exercise scenario")
+    mk("disclosures", licence_id=lic1, title="DEMO concession summary", summary="Synthetic disclosure", public="yes")
+    mk("inspection-schedule", site_id=st1, inspector="inspector", scheduled_for="2026-12-20", purpose="routine compliance", sched_state="scheduled")
+    mk("checklist-templates", name="DEMO site safety checklist", items="Pit edges protected\nSignage in place\nDust suppression active\nTailings freeboard marked", version="1")
+    mk("model-registry", name="rules+stats", version="1.0", purpose="risk signals", owner="platform", metrics="see /ai/models/performance")

@@ -1,0 +1,5696 @@
+{
+ "mfa_exempt": [
+  "/api/v1/me",
+  "/api/v1/auth/mfa/setup",
+  "/api/v1/auth/mfa/enable"
+ ],
+ "mfa_roles": [
+  "auditor",
+  "platform_admin",
+  "revenue_officer",
+  "security_officer"
+ ],
+ "public": [
+  {
+   "method": "POST",
+   "pattern": "/api/v1/auth/login"
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/health"
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/hw/ingest/nmea"
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/hw/ingest/osmand"
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/hw/ingest/positions"
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/hw/ingest/weighbridge"
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/public/community"
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/public/companies"
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/public/complaints"
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/public/compliance"
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/public/disclosures"
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/public/exports"
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/public/investment"
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/public/licences"
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/public/map"
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/public/projects"
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/public/royalty"
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/public/stats"
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/public/whistleblower"
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/integrations/*/webhook"
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/open/*"
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/public/certificates/*"
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/public/verify/*"
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/public/whistleblower/*"
+  }
+ ],
+ "rules": [
+  {
+   "method": "GET",
+   "pattern": "/api/v1/accidents",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/accidents",
+   "roles": [
+    "company_admin",
+    "inspector",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/admin/api-keys",
+   "roles": [
+    "platform_admin",
+    "security_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/admin/api-keys",
+   "roles": [
+    "platform_admin",
+    "security_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/admin/audit-checkpoint",
+   "roles": [
+    "security_officer",
+    "auditor"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/admin/audit-checkpoints",
+   "roles": [
+    "security_officer",
+    "platform_admin",
+    "auditor"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/admin/secrets-health",
+   "roles": [
+    "platform_admin",
+    "security_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/admin/users",
+   "roles": [
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/admin/users",
+   "roles": [
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/ai/adversarial-selftest",
+   "roles": [
+    "platform_admin",
+    "security_officer",
+    "auditor"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/ai/audit",
+   "roles": [
+    "auditor",
+    "security_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/ai/models",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/ai/models/performance",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/ai/outputs",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/ai/run",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/analytics/asm-dashboard",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator",
+    "asm_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/analytics/competitiveness",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/analytics/compliance-scores",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/analytics/data-quality",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/analytics/decision-support",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/analytics/economic",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/analytics/export-risk",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/analytics/forecast/demand",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/analytics/forecast/price",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/analytics/forecast/production",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/analytics/graph",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/analytics/illegal-mining-risk",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/analytics/market-structure",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/analytics/ops-performance",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator",
+    "company_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/analytics/price-alerts",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/analytics/priorities",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/analytics/query",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/analytics/regulatory-check",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/asm-daily-production",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/asm-daily-production",
+   "roles": [
+    "asm_officer",
+    "inspector",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/asm-income",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/asm-income",
+   "roles": [
+    "asm_officer",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/asm-permits",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/asm-permits",
+   "roles": [
+    "asm_officer",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/asm-purchases",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/asm-purchases",
+   "roles": [
+    "asm_officer",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/asm-sites",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/asm-sites",
+   "roles": [
+    "asm_officer",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/assurance/controls",
+   "roles": [
+    "platform_admin",
+    "security_officer",
+    "auditor"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/assurance/pack",
+   "roles": [
+    "platform_admin",
+    "security_officer",
+    "auditor"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/assurance/requirements",
+   "roles": [
+    "platform_admin",
+    "security_officer",
+    "auditor",
+    "executive",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/audit",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "security_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/audit-cases",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/audit-cases",
+   "roles": [
+    "mining_officer",
+    "revenue_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/audit/verify",
+   "roles": [
+    "security_officer",
+    "platform_admin",
+    "auditor"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/auth/change-password",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/auth/mfa/enable",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/auth/mfa/setup",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/buying-centres",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/buying-centres",
+   "roles": [
+    "asm_officer",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/capabilities",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/certificates",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/certificates",
+   "roles": [
+    "mining_officer",
+    "exporter",
+    "company_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/checklist-templates",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/checklist-templates",
+   "roles": [
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/checkpoints",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/checkpoints",
+   "roles": [
+    "mining_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/command/alerts",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator",
+    "security_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/command/rankings",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator",
+    "security_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/command/situation",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator",
+    "security_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/command/stockpiles",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator",
+    "security_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/community-projects",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/community-projects",
+   "roles": [
+    "company_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/complaints",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/complaints",
+   "roles": [
+    "environment_officer",
+    "investigator",
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/compliance-notices",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/compliance-notices",
+   "roles": [
+    "investigator",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/concentrate-production",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/concentrate-production",
+   "roles": [
+    "company_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/concession-history",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/concession-history",
+   "roles": [
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/connectors",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "security_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/connectors/dead-letters",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "security_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/connectors/runs",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "security_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/connectors/templates",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "security_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/connectors/validate",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "security_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/consignments",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/consignments",
+   "roles": [
+    "company_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/cooperatives",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/cooperatives",
+   "roles": [
+    "asm_officer",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/core-samples",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/core-samples",
+   "roles": [
+    "geologist",
+    "laboratory_officer",
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/corrections",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/corrections",
+   "roles": [
+    "mining_officer",
+    "revenue_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/county-hazards",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/county-hazards",
+   "roles": [
+    "environment_officer",
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/cross-border-movements",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/cross-border-movements",
+   "roles": [
+    "company_admin",
+    "mining_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/custody-events",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/custody-events",
+   "roles": [
+    "company_admin",
+    "mining_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/dealers",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/dealers",
+   "roles": [
+    "asm_officer",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/delivery-confirmations",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/delivery-confirmations",
+   "roles": [
+    "company_admin",
+    "mining_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/deposits",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/deposits",
+   "roles": [
+    "geologist",
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/devices",
+   "roles": [
+    "platform_admin",
+    "security_officer",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/devices/register",
+   "roles": [
+    "inspector",
+    "mining_officer",
+    "company_admin",
+    "asm_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/disclosures",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/disclosures",
+   "roles": [
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/discovery-reports",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/discovery-reports",
+   "roles": [
+    "company_admin",
+    "geologist",
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/documents/verify",
+   "roles": [
+    "mining_officer",
+    "investigator",
+    "auditor",
+    "transport_officer",
+    "inspector",
+    "executive"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/drill-holes",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/drill-holes",
+   "roles": [
+    "geologist",
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/drill-intervals",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/drill-intervals",
+   "roles": [
+    "geologist",
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/drone-surveys",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/drone-surveys",
+   "roles": [
+    "environment_officer",
+    "geologist",
+    "inspector",
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/due-diligence-items",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/due-diligence-items",
+   "roles": [
+    "company_admin",
+    "executive",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/economic-stats",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/economic-stats",
+   "roles": [
+    "executive",
+    "mining_officer",
+    "revenue_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/eia-registry",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/eia-registry",
+   "roles": [
+    "environment_officer",
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/emergencies",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/emergencies",
+   "roles": [
+    "environment_officer",
+    "executive",
+    "inspector",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/employment-records",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/employment-records",
+   "roles": [
+    "company_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/enforcement-actions",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/enforcement-actions",
+   "roles": [
+    "investigator",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/enforcement/dashboard",
+   "roles": [
+    "investigator",
+    "mining_officer",
+    "auditor",
+    "executive"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/enforcement/repeat-offenders",
+   "roles": [
+    "investigator",
+    "mining_officer",
+    "auditor"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/env-compliance-registry",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/env-compliance-registry",
+   "roles": [
+    "environment_officer",
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/env-limits",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/env-limits",
+   "roles": [
+    "environment_officer",
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/env-monitoring",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/env-monitoring",
+   "roles": [
+    "company_admin",
+    "environment_officer",
+    "inspector",
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/environment/carbon-water",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "environment_officer",
+    "executive",
+    "auditor"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/environment/climate-risk",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "environment_officer",
+    "executive",
+    "auditor"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/environment/rehab-cost",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "environment_officer",
+    "executive",
+    "auditor",
+    "company_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/environment/scores",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "environment_officer",
+    "executive",
+    "auditor"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/environmental-licences",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/environmental-licences",
+   "roles": [
+    "environment_officer",
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/equipment",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/equipment",
+   "roles": [
+    "company_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/equipment-hours",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/equipment-hours",
+   "roles": [
+    "company_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/equipment-pings",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/equipment-pings",
+   "roles": [
+    "company_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/evidence",
+   "roles": [
+    "investigator",
+    "mining_officer",
+    "auditor"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/evidence",
+   "roles": [
+    "investigator",
+    "mining_officer",
+    "inspector"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/exploration-activities",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/exploration-activities",
+   "roles": [
+    "geologist",
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/exploration/depletion",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "geologist",
+    "executive"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/exploration/investment-ranking",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "geologist",
+    "executive"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/exploration/probability",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "geologist",
+    "executive"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/exploration/prospectivity",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "geologist",
+    "executive"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/exploration/reserve-estimate",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "geologist",
+    "executive"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/export-declarations",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/export-declarations",
+   "roles": [
+    "company_admin",
+    "exporter",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/extraction-batches",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/extraction-batches",
+   "roles": [
+    "company_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/field-incidents",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/field-incidents",
+   "roles": [
+    "company_admin",
+    "inspector",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/field/assignments",
+   "roles": [
+    "inspector",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/field/checklists",
+   "roles": [
+    "inspector",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/field/sync",
+   "roles": [
+    "inspector",
+    "mining_officer",
+    "company_admin",
+    "asm_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/finished-products",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/finished-products",
+   "roles": [
+    "company_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/geo/3d",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "geologist",
+    "executive",
+    "auditor"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/geo/heatmap",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "environment_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/geo/imagery",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "environment_officer",
+    "executive",
+    "auditor",
+    "geologist"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/geo/layers",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/geochemical-samples",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/geochemical-samples",
+   "roles": [
+    "geologist",
+    "laboratory_officer",
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/geological-surveys",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/geological-surveys",
+   "roles": [
+    "geologist",
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/geophysical-surveys",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/geophysical-surveys",
+   "roles": [
+    "geologist",
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/global-supply-demand",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/global-supply-demand",
+   "roles": [
+    "executive",
+    "mining_officer",
+    "revenue_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/gps-pings",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/gps-pings",
+   "roles": [
+    "company_admin",
+    "mining_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/historical-production",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/historical-production",
+   "roles": [
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/hw/alerts",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "transport_officer",
+    "security_officer",
+    "auditor"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/hw/devices",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "transport_officer",
+    "security_officer",
+    "auditor"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/hw/devices",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/hw/health",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "transport_officer",
+    "security_officer",
+    "auditor"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/hw/readings",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "transport_officer",
+    "security_officer",
+    "auditor"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/hw/tares",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "transport_officer",
+    "security_officer",
+    "auditor"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/hw/tares",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/hw/tracks",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "transport_officer",
+    "security_officer",
+    "auditor"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/identity/verify",
+   "roles": [
+    "asm_officer",
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/illegal-mining-locations",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/illegal-mining-locations",
+   "roles": [
+    "environment_officer",
+    "inspector",
+    "investigator",
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/imagery-observations",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/imagery-observations",
+   "roles": [
+    "environment_officer",
+    "geologist",
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/imagery/detections",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "geologist",
+    "environment_officer",
+    "auditor",
+    "executive",
+    "investigator"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/imagery/detections",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "geologist",
+    "environment_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/imagery/detections/import",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "geologist",
+    "environment_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/imagery/monitor",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "geologist",
+    "environment_officer",
+    "auditor",
+    "executive",
+    "investigator"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/imagery/monitor/run",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "geologist",
+    "environment_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/imagery/preview",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "geologist",
+    "environment_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/imagery/review",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "geologist",
+    "environment_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/imagery/scenes",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "geologist",
+    "environment_officer",
+    "auditor",
+    "executive",
+    "investigator"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/imagery/search",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "geologist",
+    "environment_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/imagery/statistics",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "geologist",
+    "environment_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/imagery/status",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "geologist",
+    "environment_officer",
+    "auditor",
+    "executive",
+    "investigator"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/imagery/tiles",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/import-substitution",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/import-substitution",
+   "roles": [
+    "executive",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/industrial-consumption",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/industrial-consumption",
+   "roles": [
+    "executive",
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/infrastructure-needs",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/infrastructure-needs",
+   "roles": [
+    "company_admin",
+    "executive",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/inspection-schedule",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/inspection-schedule",
+   "roles": [
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/inspections",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/inspections",
+   "roles": [
+    "inspector",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/inspections/sync",
+   "roles": [
+    "inspector",
+    "mining_officer",
+    "company_admin",
+    "asm_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/integrations",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "security_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/integrations/collection/simulate-payment",
+   "roles": [
+    "revenue_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/intelligence/forecast",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/intelligence/run",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/international-investments",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/international-investments",
+   "roles": [
+    "executive",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/investment-opportunities",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/investment-opportunities",
+   "roles": [
+    "executive",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/legal/pack",
+   "roles": [
+    "legal_officer",
+    "platform_admin",
+    "auditor",
+    "mining_officer",
+    "revenue_officer",
+    "investigator",
+    "executive"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/legal/pack.html",
+   "roles": [
+    "legal_officer",
+    "platform_admin",
+    "auditor",
+    "mining_officer",
+    "revenue_officer",
+    "investigator",
+    "executive"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/legal/readiness",
+   "roles": [
+    "legal_officer",
+    "platform_admin",
+    "auditor",
+    "mining_officer",
+    "revenue_officer",
+    "investigator",
+    "executive"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/legal/readiness/seed",
+   "roles": [
+    "legal_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/legal/reviews",
+   "roles": [
+    "legal_officer",
+    "platform_admin",
+    "auditor",
+    "mining_officer",
+    "revenue_officer",
+    "investigator",
+    "executive"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/legal/reviews",
+   "roles": [
+    "legal_officer",
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/legal/sweep-expiry",
+   "roles": [
+    "legal_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/licence-actions",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/licence-actions",
+   "roles": [
+    "investigator",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/licence-fees",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/licence-fees",
+   "roles": [
+    "mining_officer",
+    "revenue_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/licences",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/licences",
+   "roles": [
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/local-content",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/local-content",
+   "roles": [
+    "company_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/market-prices",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/market-prices",
+   "roles": [
+    "geologist",
+    "mining_officer",
+    "revenue_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/me",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/mine-waste",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/mine-waste",
+   "roles": [
+    "company_admin",
+    "environment_officer",
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/mineral-classification",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/mineral-classification",
+   "roles": [
+    "executive",
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/miners",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/miners",
+   "roles": [
+    "asm_officer",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/mining-projects",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/mining-projects",
+   "roles": [
+    "company_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/model-registry",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/model-registry",
+   "roles": [
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/modelval/config",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "geologist",
+    "auditor",
+    "executive"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/modelval/datasets",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "geologist",
+    "auditor",
+    "executive"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/modelval/datasets",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "geologist"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/modelval/runs",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "geologist",
+    "auditor",
+    "executive"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/modelval/runs",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "geologist"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/operators",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/operators",
+   "roles": [
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/ore-intake",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/ore-intake",
+   "roles": [
+    "company_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/ownership-records",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/ownership-records",
+   "roles": [
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/ownership-transfers",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/ownership-transfers",
+   "roles": [
+    "company_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/payment-reconciliation-jobs",
+   "roles": [
+    "revenue_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/payments",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "company_admin",
+    "exporter"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/penalties",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/penalties",
+   "roles": [
+    "investigator",
+    "mining_officer",
+    "revenue_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/policy-scenarios",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/policy-scenarios",
+   "roles": [
+    "executive",
+    "mining_officer",
+    "revenue_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/port-cargo",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/port-cargo",
+   "roles": [
+    "mining_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/processing-batches",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/processing-batches",
+   "roles": [
+    "company_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/processing-plants",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/processing-plants",
+   "roles": [
+    "company_admin",
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/processing/analytics",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator",
+    "company_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/project-milestones",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/project-milestones",
+   "roles": [
+    "company_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/prospecting-licences",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/prospecting-licences",
+   "roles": [
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/referrals",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/referrals",
+   "roles": [
+    "investigator",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/refinery-runs",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/refinery-runs",
+   "roles": [
+    "company_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/registry/land-parcels",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "auditor",
+    "geologist"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/registry/overlaps",
+   "roles": [
+    "platform_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/registry/protected-areas",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "auditor",
+    "geologist"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/registry/reconcile",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "auditor",
+    "geologist"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/registry/sources",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "auditor",
+    "geologist"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/registry/sources",
+   "roles": [
+    "platform_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/registry/uploads",
+   "roles": [
+    "platform_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/rehabilitation",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/rehabilitation",
+   "roles": [
+    "company_admin",
+    "environment_officer",
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/reports/annual",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/reports/executive",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/reports/inspection-draft",
+   "roles": [
+    "mining_officer",
+    "revenue_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/reports/market",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/resource-estimates",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/resource-estimates",
+   "roles": [
+    "geologist",
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/revenue/annual",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/revenue/compliance",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/revenue/county",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/revenue/export-valuation",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/revenue/leakage",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/risk-signals",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive",
+    "geologist",
+    "environment_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/royalty-assessments",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "company_admin",
+    "exporter"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/royalty-assessments",
+   "roles": [
+    "revenue_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/royalty-rules",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/royalty-rules",
+   "roles": [
+    "revenue_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/safety-reports",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/safety-reports",
+   "roles": [
+    "company_admin",
+    "inspector",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/sales",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/sales",
+   "roles": [
+    "company_admin",
+    "exporter",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/samples",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/samples",
+   "roles": [
+    "laboratory_officer",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/schema",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/security/alerts",
+   "roles": [
+    "security_officer",
+    "platform_admin",
+    "auditor"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/security/events",
+   "roles": [
+    "security_officer",
+    "platform_admin",
+    "auditor"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/security/export",
+   "roles": [
+    "security_officer",
+    "platform_admin",
+    "auditor"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/security/health",
+   "roles": [
+    "security_officer",
+    "platform_admin",
+    "auditor"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/sim/eac-dataset",
+   "roles": [
+    "executive",
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/sim/infrastructure",
+   "roles": [
+    "executive",
+    "mining_officer",
+    "revenue_officer",
+    "platform_admin",
+    "geologist"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/sim/policy",
+   "roles": [
+    "executive",
+    "mining_officer",
+    "revenue_officer",
+    "platform_admin",
+    "geologist"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/sim/processing",
+   "roles": [
+    "executive",
+    "mining_officer",
+    "revenue_officer",
+    "platform_admin",
+    "geologist"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/sim/reserve-plan",
+   "roles": [
+    "executive",
+    "mining_officer",
+    "revenue_officer",
+    "platform_admin",
+    "geologist"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/sim/revenue",
+   "roles": [
+    "executive",
+    "mining_officer",
+    "revenue_officer",
+    "platform_admin",
+    "geologist"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/sim/security-risk",
+   "roles": [
+    "executive",
+    "mining_officer",
+    "revenue_officer",
+    "platform_admin",
+    "geologist"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/sim/supply-demand",
+   "roles": [
+    "executive",
+    "mining_officer",
+    "revenue_officer",
+    "platform_admin",
+    "geologist"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/sim/trade-intel",
+   "roles": [
+    "executive",
+    "mining_officer",
+    "revenue_officer",
+    "platform_admin",
+    "geologist"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/sim/twin",
+   "roles": [
+    "executive",
+    "mining_officer",
+    "revenue_officer",
+    "platform_admin",
+    "geologist",
+    "auditor"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/sim/twin-step",
+   "roles": [
+    "executive",
+    "mining_officer",
+    "revenue_officer",
+    "platform_admin",
+    "geologist"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/sim/valuation",
+   "roles": [
+    "executive",
+    "mining_officer",
+    "revenue_officer",
+    "platform_admin",
+    "geologist"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/sites",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/sites",
+   "roles": [
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/stockpiles",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/stockpiles",
+   "roles": [
+    "company_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/strategic-reserves",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/strategic-reserves",
+   "roles": [
+    "executive",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/strategy-goals",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/strategy-goals",
+   "roles": [
+    "executive",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/summary",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/tailings-dams",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/tailings-dams",
+   "roles": [
+    "company_admin",
+    "environment_officer",
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/tailings-readings",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/tailings-readings",
+   "roles": [
+    "company_admin",
+    "environment_officer",
+    "mining_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/trace/reconciliation",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "executive"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/trace/transport",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "transport_officer",
+    "auditor",
+    "executive",
+    "company_admin"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/trade-flows",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/trade-flows",
+   "roles": [
+    "executive",
+    "mining_officer",
+    "revenue_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/training-records",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/training-records",
+   "roles": [
+    "asm_officer",
+    "company_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/transformation-records",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/transformation-records",
+   "roles": [
+    "company_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/transit-permits",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/transit-permits",
+   "roles": [
+    "company_admin",
+    "mining_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/transporters",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/transporters",
+   "roles": [
+    "mining_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/value-addition-records",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/value-addition-records",
+   "roles": [
+    "executive",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/vehicles",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/vehicles",
+   "roles": [
+    "mining_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/violations",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/violations",
+   "roles": [
+    "environment_officer",
+    "investigator",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/warehouses",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/warehouses",
+   "roles": [
+    "company_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/weight-tickets",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/weight-tickets",
+   "roles": [
+    "company_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/whistleblower",
+   "roles": [
+    "investigator"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/workers",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/workers",
+   "roles": [
+    "company_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/accidents/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/admin/api-keys/*/revoke",
+   "roles": [
+    "platform_admin",
+    "security_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/admin/audit-checkpoint/*/verify",
+   "roles": [
+    "security_officer",
+    "platform_admin",
+    "auditor"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/admin/users/*/reset-mfa",
+   "roles": [
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/admin/users/*/revoke-sessions",
+   "roles": [
+    "platform_admin",
+    "security_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/admin/users/*/update",
+   "roles": [
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/ai/models/*/approve",
+   "roles": [
+    "mining_officer",
+    "revenue_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/ai/models/*/validate",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "geologist"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/ai/models/*/validation",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "geologist",
+    "auditor",
+    "executive"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/ai/outputs/*/review",
+   "roles": [
+    "mining_officer",
+    "revenue_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/asm-daily-production/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/asm-income/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/asm-permits/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/asm-purchases/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/asm-sites/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/audit-cases/*/advance",
+   "roles": [
+    "mining_officer",
+    "revenue_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/buying-centres/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/checklist-templates/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/checkpoints/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/community-projects/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/complaints/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/compliance-notices/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/concentrate-production/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/concession-history/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/connectors/breaker/*/reset",
+   "roles": [
+    "platform_admin",
+    "security_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/connectors/contracts/*",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "security_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/connectors/contracts/*",
+   "roles": [
+    "platform_admin",
+    "security_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/connectors/dead-letters/*/discard",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/connectors/dead-letters/*/replay",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/connectors/health/*",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "security_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/connectors/push/*",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/connectors/run/*",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/consignments/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/cooperatives/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/core-samples/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/corrections/*/approve",
+   "roles": [
+    "mining_officer",
+    "revenue_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/corrections/*/reject",
+   "roles": [
+    "mining_officer",
+    "revenue_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/county-hazards/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/cross-border-movements/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/custody-events/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/dealers/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/delivery-confirmations/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/deposits/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/devices/*/revoke",
+   "roles": [
+    "platform_admin",
+    "security_officer",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/disclosures/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/discovery-reports/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/drill-holes/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/drill-intervals/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/drone-surveys/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/due-diligence-items/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/economic-stats/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/eia-registry/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/emergencies/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/employment-records/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/enforcement-actions/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/env-compliance-registry/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/env-limits/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/env-monitoring/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/environmental-licences/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/equipment-hours/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/equipment-pings/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/equipment/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/evidence/*/custody",
+   "roles": [
+    "investigator",
+    "mining_officer",
+    "auditor"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/evidence/*/custody",
+   "roles": [
+    "investigator",
+    "mining_officer",
+    "inspector"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/evidence/*/verify",
+   "roles": [
+    "investigator",
+    "mining_officer",
+    "auditor"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/exploration-activities/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/export-declarations/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/extraction-batches/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/field-incidents/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/field/batch/*",
+   "roles": [
+    "inspector",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/field/licence/*",
+   "roles": [
+    "inspector",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/finished-products/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/geochemical-samples/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/geological-surveys/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/geophysical-surveys/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/global-supply-demand/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/gps-pings/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/historical-production/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/hw/alerts/*/ack",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/hw/devices/*/calibration",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/hw/devices/*/revoke",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "transport_officer",
+    "security_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/hw/devices/*/rotate-key",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/hw/readings/*/link",
+   "roles": [
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/illegal-mining-locations/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/imagery-observations/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/import-substitution/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/import/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/industrial-consumption/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/infrastructure-needs/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/inspection-schedule/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/inspections/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/inspections/*/photo",
+   "roles": [
+    "investigator",
+    "mining_officer",
+    "auditor",
+    "inspector"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/integrations/*/sync",
+   "roles": [
+    "platform_admin",
+    "revenue_officer",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/international-investments/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/investment-opportunities/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/legal/reviews/*",
+   "roles": [
+    "legal_officer",
+    "platform_admin",
+    "auditor",
+    "mining_officer",
+    "revenue_officer",
+    "investigator",
+    "executive"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/legal/reviews/*/approve",
+   "roles": [
+    "legal_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/legal/reviews/*/reject",
+   "roles": [
+    "legal_officer",
+    "platform_admin"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/legal/reviews/*/submit",
+   "roles": [
+    "legal_officer",
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/legal/reviews/*/update",
+   "roles": [
+    "legal_officer",
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "investigator"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/licence-actions/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/licence-actions/*/approve",
+   "roles": [
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/licence-fees/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/licences/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/licences/*/boundary",
+   "roles": [
+    "platform_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/local-content/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/market-prices/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/mine-waste/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/mineral-classification/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/miners/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/mining-projects/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/model-registry/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/modelval/datasets/*",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "geologist",
+    "auditor",
+    "executive"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/modelval/datasets/*/import-csv",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "geologist"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/modelval/datasets/*/import-geojson",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "geologist"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/modelval/runs/*",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "geologist",
+    "auditor",
+    "executive"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/operators/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/ore-intake/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/ownership-records/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/ownership-transfers/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/penalties/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/penalties/*/approve",
+   "roles": [
+    "mining_officer",
+    "revenue_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/policy-scenarios/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/port-cargo/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/processing-batches/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/processing-plants/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/project-milestones/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/prospecting-licences/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/referrals/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/referrals/*/send",
+   "roles": [
+    "investigator",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/refinery-runs/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/registry/sources/*",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "auditor",
+    "geologist"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/registry/sources/*/apply",
+   "roles": [
+    "platform_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/registry/sources/*/approve",
+   "roles": [
+    "platform_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/registry/sources/*/features",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "auditor",
+    "geologist"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/registry/sources/*/reject",
+   "roles": [
+    "platform_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/registry/sources/*/rollback",
+   "roles": [
+    "platform_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/registry/uploads/*/part",
+   "roles": [
+    "platform_admin",
+    "mining_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/rehabilitation/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/resource-estimates/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/risk-signals/*/review",
+   "roles": [
+    "mining_officer",
+    "revenue_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/royalty-assessments/*/payments",
+   "roles": [
+    "platform_admin",
+    "mining_officer",
+    "revenue_officer",
+    "auditor",
+    "company_admin",
+    "exporter"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/royalty-rules/*/approve",
+   "roles": [
+    "mining_officer",
+    "revenue_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/safety-reports/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/sales/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/samples/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/security/alerts/*/ack",
+   "roles": [
+    "security_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/sites/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/stockpiles/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/strategic-reserves/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/strategy-goals/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/tailings-dams/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/tailings-readings/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/trace/batch/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/trace/batch/*/qr",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/trade-flows/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/training-records/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/transformation-records/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/transit-permits/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/transporters/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/value-addition-records/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/vehicles/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/violations/*",
+   "roles": [
+    "asm_officer",
+    "auditor",
+    "environment_officer",
+    "executive",
+    "geologist",
+    "investigator",
+    "mining_officer",
+    "platform_admin",
+    "revenue_officer",
+    "security_officer",
+    "transport_officer"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/warehouses/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/weight-tickets/*",
+   "roles": [
+    "*"
+   ]
+  },
+  {
+   "method": "POST",
+   "pattern": "/api/v1/whistleblower/*/update",
+   "roles": [
+    "investigator"
+   ]
+  },
+  {
+   "method": "GET",
+   "pattern": "/api/v1/workers/*",
+   "roles": [
+    "*"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+deploy/knaris.env
+deploy/knaris-credentials.txt
+/data/
+*.db
+__pycache__/
+*.pyc
+node_modules/
+deploy/docker/.env
+deploy/docker/knaris-install-secrets.txt
+deploy/docker/dr-copy/
