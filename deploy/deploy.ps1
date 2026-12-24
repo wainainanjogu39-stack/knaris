@@ -98,9 +98,14 @@ function Do-GitHub {
 function Do-Neon {
   $t = $E.NEON_API_KEY; $api = 'https://console.neon.tech/api/v2'; $pname = if ($E.NEON_PROJECT) { $E.NEON_PROJECT } else { 'knaris' }
   if ($E.DATABASE_URL) { Write-Host '  reusing saved Neon database'; return }
-  $proj = @((KCall GET "$api/projects?limit=100" $t).projects) | Where-Object { $_.name -eq $pname } | Select-Object -First 1
+  # Neon requires the organisation id when listing or creating projects with a personal key
+  $org = $E.NEON_ORG_ID
+  if (-not $org) { $org = @((KCall GET "$api/users/me/organizations" $t).organizations)[0].id }
+  if (-not $org) { throw 'No Neon organization found. Add NEON_ORG_ID=org-... to knaris.env (see Neon organization settings).' }
+  $E.NEON_ORG_ID = $org
+  $proj = @((KCall GET "$api/projects?limit=100&org_id=$org" $t).projects) | Where-Object { $_.name -eq $pname } | Select-Object -First 1
   if (-not $proj) {
-    $res = KCall POST "$api/projects" $t @{ project = @{ name = $pname } }
+    $res = KCall POST "$api/projects" $t @{ project = @{ name = $pname; org_id = $org } }
     $E.DATABASE_URL = $res.connection_uris[0].connection_uri; Write-Host "  created Neon project $pname"
   } else {
     $pid2 = $proj.id; $brs = @((KCall GET "$api/projects/$pid2/branches" $t).branches)
