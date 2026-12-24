@@ -95,27 +95,51 @@ function Do-GitHub {
   return "https://github.com/$login/$name"
 }
 
+function Ask-DatabaseUrl {
+  $url = 'https://vercel.com/dashboard/stores'
+  Write-Host "`n  Neon will not let this script create the database (the account is managed by Vercel)."
+  Write-Host "  Opening $url"
+  Write-Host "  There: Create Database -> Neon (free) -> name it knaris -> copy the connection string (unpooled if offered)."
+  Write-Host "  Use a new, empty database. Right-click in this window to paste; the text stays hidden."
+  try { Start-Process $url } catch {}
+  for ($i = 1; $i -le 3; $i++) {
+    $sec = Read-Host '  Connection string (press Enter to stop)' -AsSecureString
+    $plain = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec))
+    if (-not $plain) { break }
+    if ($plain -match 'postgres(ql)?://[^\s''"]+') { $E.DATABASE_URL = $Matches[0]; Save-Env; Write-Host '  database address saved'; return }
+    Write-Host '  That does not look right. It must start with postgresql://'
+  }
+  throw 'no database connection string given'
+}
+
 function Do-Neon {
   $t = $E.NEON_API_KEY; $api = 'https://console.neon.tech/api/v2'; $pname = if ($E.NEON_PROJECT) { $E.NEON_PROJECT } else { 'knaris' }
   if ($E.DATABASE_URL) { Write-Host '  reusing saved Neon database'; return }
-  # Neon requires the organisation id when listing or creating projects with a personal key
-  $org = $E.NEON_ORG_ID
-  if (-not $org) { $org = @((KCall GET "$api/users/me/organizations" $t).organizations)[0].id }
-  if (-not $org) { throw 'No Neon organization found. Add NEON_ORG_ID=org-... to knaris.env (see Neon organization settings).' }
-  $E.NEON_ORG_ID = $org
-  $proj = @((KCall GET "$api/projects?limit=100&org_id=$org" $t).projects) | Where-Object { $_.name -eq $pname } | Select-Object -First 1
-  if (-not $proj) {
-    $res = KCall POST "$api/projects" $t @{ project = @{ name = $pname; org_id = $org } }
-    $E.DATABASE_URL = $res.connection_uris[0].connection_uri; Write-Host "  created Neon project $pname"
-  } else {
-    $pid2 = $proj.id; $brs = @((KCall GET "$api/projects/$pid2/branches" $t).branches)
-    $br = $brs | Where-Object { $_.default -or $_.primary } | Select-Object -First 1; if (-not $br) { $br = $brs[0] }
-    $db = @((KCall GET "$api/projects/$pid2/branches/$($br.id)/databases" $t).databases)[0].name
-    $role = @((KCall GET "$api/projects/$pid2/branches/$($br.id)/roles" $t).roles)[0].name
-    $E.DATABASE_URL = (KCall GET "$api/projects/$pid2/connection_uri?database_name=$db&role_name=$role" $t).uri
-    Write-Host "  found existing Neon project $pname"
+  try {
+    # try every organization: some (for example Vercel-managed ones) refuse new projects
+    $orgs = @(@((KCall GET "$api/users/me/organizations" $t).organizations) | ForEach-Object { $_.id })
+    if ($E.NEON_ORG_ID) { $orgs = @($E.NEON_ORG_ID) }
+    foreach ($org in $orgs) {
+      $proj = @((KCall GET "$api/projects?limit=100&org_id=$org" $t).projects) | Where-Object { $_.name -eq $pname } | Select-Object -First 1
+      if ($proj) {
+        $pid2 = $proj.id; $brs = @((KCall GET "$api/projects/$pid2/branches" $t).branches)
+        $br = $brs | Where-Object { $_.default -or $_.primary } | Select-Object -First 1; if (-not $br) { $br = $brs[0] }
+        $db = @((KCall GET "$api/projects/$pid2/branches/$($br.id)/databases" $t).databases)[0].name
+        $role = @((KCall GET "$api/projects/$pid2/branches/$($br.id)/roles" $t).roles)[0].name
+        $E.DATABASE_URL = (KCall GET "$api/projects/$pid2/connection_uri?database_name=$db&role_name=$role" $t).uri
+        Write-Host "  found existing Neon project $pname"; Save-Env; return
+      }
+    }
+    foreach ($org in $orgs) {
+      try {
+        $res = KCall POST "$api/projects" $t @{ project = @{ name = $pname; org_id = $org } }
+        $E.DATABASE_URL = $res.connection_uris[0].connection_uri; Write-Host "  created Neon project $pname"; Save-Env; return
+      } catch { if ("$_" -notmatch 'action restricted|managed by') { throw } }
+    }
+  } catch {
+    if ("$_" -notmatch 'action restricted|managed by') { throw }
   }
-  Save-Env
+  Ask-DatabaseUrl
 }
 
 function Do-NetlifySite {
