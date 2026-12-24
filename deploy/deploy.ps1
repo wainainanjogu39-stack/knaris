@@ -160,7 +160,7 @@ function Do-NetlifyDeploy($site, $apiUrl) {
   Copy-Item -Path (Join-Path $Root 'apps\web\*') -Destination $tmp -Recurse
   Set-Content -Path (Join-Path $tmp 'config.js') -Value "window.KNARIS_API = `"$apiUrl`";" -Encoding ASCII
   $zip = "$tmp.zip"
-  Compress-Archive -Path (Join-Path $tmp '*') -DestinationPath $zip -Force
+  tar.exe -a -cf $zip -C $tmp @((Get-ChildItem $tmp).Name)
   KCall POST "https://api.netlify.com/api/v1/sites/$($site.id)/deploys" $E.NETLIFY_TOKEN -raw ([IO.File]::ReadAllBytes($zip)) -ctype 'application/zip' | Out-Null
   Remove-Item $tmp -Recurse -Force; Remove-Item $zip -Force
   if ($site.ssl_url) { return $site.ssl_url } else { return $site.url }
