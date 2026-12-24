@@ -35,7 +35,7 @@ jobs:
         run: pip install pip-audit && pip-audit -r services/api/requirements.txt
       - name: Software bill of materials
         run: python tools/sbom.py sbom.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: sbom, path: sbom.json }
   assurance:
     runs-on: ubuntu-latest
@@ -51,7 +51,7 @@ jobs:
         run: python tools/security_selftest.py --url http://127.0.0.1:18080 --users officer:knaris-test-pass,revenue:knaris-test-pass,inspector:knaris-test-pass,company:knaris-test-pass,geologist:knaris-test-pass,executive:knaris-test-pass,legal:knaris-test-pass,transport:knaris-test-pass --skip-throttle --report selftest.json
       - name: Load test smoke (SLO gate)
         run: python tools/loadtest.py --url http://127.0.0.1:18080 --users officer:knaris-test-pass,executive:knaris-test-pass --vus 20 --duration 15 --ramp 3 --slo-p95-ms 1500 --report loadtest.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: { name: assurance-reports, path: "selftest.json\nloadtest.json" }
   government-profile:
