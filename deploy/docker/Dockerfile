@@ -1,5 +1,5 @@
 # KNARIS government profile images. Build context = repository root.  Targets: api, gateway
-FROM python:3.12-slim AS api
+FROM python:3.15-slim AS api
 RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY services/api/requirements.txt services/api/requirements.txt
